@@ -9,6 +9,8 @@ Single file (`index.html`), no dependencies. MIDI has three modes, set in Settin
 - **One keyboard:** any channel plays the selected manual.
 - **Split:** below middle C plays the pedal.
 
+A MIDI pedalboard whose device name contains "pedal" (such as the ORGANPEDAL-32, notes 36–67) always plays the Pedal in one-keyboard and split modes.
+
 Controllers: CC11 expression, CC64 sustain, CC7 volume, CC123 all notes off (that channel only); program change 0–9 selects generals.
 
 ## Hymn trainer
