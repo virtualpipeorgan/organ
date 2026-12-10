@@ -600,7 +600,7 @@ site:'https://buy.stripe.com/eVq8wPcUVejH757fZ91Fe03',     // church / site lice
 sitePrice:'US$39',
 sub:'https://buy.stripe.com/eVq28r9IJb7vexz6oz1Fe04',      // Pro subscription (same unlock code)
 subPrice:'US$3/month',
-licence:'',  // per-buyer unlock (worker/, P10): the deployed worker's URL. Empty = off; the shared code still works.
+licence:'https://organ-licence.organ-licence.workers.dev',  // per-buyer unlock (worker/, P10): the deployed worker's URL. Empty = off; the shared code still works.
 portal:'https://billing.stripe.com/p/login/00wbJ11cd7Vj613eV51Fe00', // subscribers cancel / update card here
 // SHA-256 of unlock codes (make one with dev/newcode.py). Rotate each major release; keep old hashes so earlier buyers stay unlocked.
 codes:['d94e42e9e70f52f6ba83446f689e91b32f81e66e8238d71ac3a6ca6019e5b7c0']};
@@ -663,10 +663,15 @@ let PRO=ls.get(PROK)||'';
 let PROL=null;try{PROL=JSON.parse(ls.get('organ-pro-licence')||'null')}catch(e){}
 const pro=()=>!SHOP.buy||(!!PROL&&!!SHOP.licence)||(!!PRO&&(!SHOP.codes.length||SHOP.codes.includes(PRO)));
 // per-buyer unlock: a Payment Link that redirects to ?session_id=cs_... is checked by the worker, which returns a signed token for that purchase
-async function licenceFromUrl(){const m=/[?&]session_id=(cs_(?:live|test)_[A-Za-z0-9]+)/.exec(location.search);if(!m||!SHOP.licence)return;
- history.replaceState(null,'',location.pathname+location.hash);
- try{const r=await (await fetch(SHOP.licence.replace(/\/$/,'')+'/unlock?session_id='+m[1])).json();if(r.ok&&r.token){PROL={id:m[1],token:r.token};ls.set('organ-pro-licence',JSON.stringify(PROL));proUI();msg('Pro unlocked for this purchase. Thank you!')}else msg('That purchase could not be confirmed yet. Reload in a minute, or use the code on your receipt.')}
- catch(e){msg('Could not reach the licence check. Use the code on your receipt instead.')}}
+async function licenceFromUrl(){const m=/[?&]session_id=(cs_(?:live|test)_[A-Za-z0-9]+)/.exec(location.search);if(!m||!SHOP.licence)return;const W=SHOP.licence.replace(/\/$/,'');
+ // the session id stays in the address until the unlock succeeds, so a reload can retry
+ try{const r=await (await fetch(W+'/unlock?session_id='+m[1])).json();if(r.ok&&r.token){history.replaceState(null,'',location.pathname+location.hash);PROL={id:m[1],token:r.token,at:Date.now()};ls.set('organ-pro-licence',JSON.stringify(PROL));proUI();msg('Pro unlocked for this purchase. Thank you! Settings → Pro has a link to unlock your other devices.')}
+  else msg('That purchase could not be confirmed yet. Reload this page in a minute, keeping the address as it is.')}
+ catch(e){msg('Could not reach the licence check. Reload this page in a minute, keeping the address as it is.')}}
+// once a week, re-check a per-buyer licence: a cancelled subscription (or a refund) ends Pro; network errors keep it
+async function licenceRecheck(){if(!PROL||!SHOP.licence||Date.now()-(PROL.at||0)<7*864e5)return;
+ try{const r=await fetch(SHOP.licence.replace(/\/$/,'')+'/check?session_id='+PROL.id+'&token='+PROL.token);if(r.status==402){PROL=null;ls.set('organ-pro-licence','null');proUI();msg('Your Pro subscription has ended. Thank you for your support!')}else if(r.ok){PROL.at=Date.now();ls.set('organ-pro-licence',JSON.stringify(PROL))}}catch(e){}}
+const licLink=()=>PROL?location.origin+location.pathname+'?session_id='+PROL.id:'';
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 async function unlock(code){code=(code||'').trim();if(code.length<6)return 'Please enter the code from your receipt.';
 if(!crypto.subtle)return 'Unlocking needs a secure (https) page.';const h=await sha(code);
@@ -953,10 +958,10 @@ if(d.pistons&&typeof d.pistons=='object')for(const[k,r]of Object.entries(d.pisto
 function proUI(){const b=$('prob');b.hidden=!SHOP.buy;b.textContent=pro()?'Pro ✓':'Pro'+(SHOP.price?' · '+SHOP.price:'');$('supb').hidden=!SHOP.support;if(SHOP.support)$('supb').href=SHOP.support}
 function proDlg(why){const d=E('div');d.innerHTML=`${why?`<p><b>${why}</b> is part of Pro.</p>`:''}<p>The organ itself stays free: every stop, coupler, piston (memory level 1), MIDI, recording to WAV and all the sound settings.
 Pro is how players support its development, and it adds tools for regular practice:</p><ul><li>Memory levels 2–8: eight complete sets of pistons</li><li>Save and load registration files to move your pistons between browsers or share them</li></ul>`;
-if(pro()){d.append(E('p','ok','Pro is unlocked in this browser. Thank you!'))}
+if(pro()){d.append(E('p','ok','Pro is unlocked in this browser. Thank you!'));if(PROL&&SHOP.licence){const lp=E('p','','Your licence link unlocks Pro on your other devices (for a church licence, on all of its devices). Keep it private. ');btn(lp,'Copy licence link',async()=>{const l=licLink();try{await navigator.clipboard.writeText(l);msg('licence link copied')}catch(e){prompt('Copy your licence link:',l)}}).id='licl';d.append(lp)}}
 else{const by=E('a','buy','Buy Pro'+(SHOP.price?' – '+SHOP.price:''));by.href=SHOP.buy;by.target='_blank';by.rel='noopener';
 let sb='';if(SHOP.sub){sb=E('a','buy','Monthly'+(SHOP.subPrice?' – '+SHOP.subPrice:''));sb.href=SHOP.sub;sb.target='_blank';sb.rel='noopener';sb.title='Pro as a subscription; cancel any time'}
-let st='';if(SHOP.site){st=E('a','buy','Church / site licence'+(SHOP.sitePrice?' – '+SHOP.sitePrice:''));st.href=SHOP.site;st.target='_blank';st.rel='noopener';st.title='one purchase for a church, school or ensemble: use the code on all of its devices'}
+let st='';if(SHOP.site){st=E('a','buy','Church / site licence'+(SHOP.sitePrice?' – '+SHOP.sitePrice:''));st.href=SHOP.site;st.target='_blank';st.rel='noopener';st.title='one purchase for a church, school or ensemble: use it on all of its devices'}
 const i=E('input');i.placeholder='unlock code from your receipt';i.setAttribute('aria-label','unlock code');const go=E('button','','Unlock'),er=E('p','err');
 go.onclick=async()=>{er.textContent=await unlock(i.value);if(!er.textContent){d.innerHTML='<p class=ok>Pro unlocked. Thank you for supporting the organ!</p>'}};d.append(by,' ',sb,' ',st,E('p','','Already bought it? Enter your code:'),i,go,er)}
 if(SHOP.portal){const pm=E('p');const a=E('a','','Manage or cancel a subscription');a.href=SHOP.portal;a.target='_blank';a.rel='noopener';pm.append(a);d.append(pm)}
@@ -1014,7 +1019,7 @@ onkeyup=e=>{if(e.code=='Space'){if(kfocus(e.target))return;e.preventDefault();se
 const allUp=()=>{for(const c in KD)delete KD[c];relWhere(h=>h[0]=='k'||h[0]=='p');setSus(0)};
 addEventListener('blur',allUp);document.addEventListener('visibilitychange',()=>{if(document.hidden)allUp();else{wake();if(A&&A.state!='running')A.resume().catch(()=>{})}});
 setInterval(()=>{$('st').textContent=`${KS.size} keys · ${P.size} pipes · ${nosc} voices · ${$('st').dataset.n||0} stops${LOAD<.97&&nosc>60?' · audio busy: thinning ensemble':''}`},400);
-READY=1;licenceFromUrl();setAct(DV.G);{const hr=decReg(location.hash);setReg(hr||(okReg(SET.reg)?SET.reg:(preset(PRE['Diapason chorus']),getReg())));hr&&msg('registration loaded from a shared link')}legend();i18n(SET.lang||langAuto());
+READY=1;licenceFromUrl();licenceRecheck();setAct(DV.G);{const hr=decReg(location.hash);setReg(hr||(okReg(SET.reg)?SET.reg:(preset(PRE['Diapason chorus']),getReg())));hr&&msg('registration loaded from a shared link')}legend();i18n(SET.lang||langAuto());
 
 // offline/installable: register the service worker on http(s) only (not file:// or ?reset dev runs)
 try{if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!/[?&]reset(&|$)/.test(location.search))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
