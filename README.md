@@ -25,10 +25,10 @@ The melodies are public-domain tunes taken from the MusicXML scores on [Hymnary.
 
 ## Pro and payments (owner)
 - Pro is sold through Stripe Payment Links, with Stripe as merchant of record. The products are Pro at US$12 once, Pro at US$3 a month, and a church licence at US$39.
-- The links live in the `SHOP` block at the start of the UI script. Stripe's confirmation page shows the unlock code.
-- `codes` holds SHA-256 hashes of the unlock codes. Rotate the code each major release, and keep the old hashes so earlier buyers stay unlocked.
+- The links live in the `SHOP` block at the start of the UI script. After paying, Stripe sends the buyer back to the site with the checkout session id; the licence worker (`worker/`, `SHOP.licence`) confirms the payment with Stripe and unlocks Pro for that buyer. Settings → Pro then offers a licence link for the buyer's other devices, and a monthly licence is re-checked once a week.
+- `codes` holds SHA-256 hashes of older shared unlock codes, kept so earlier buyers stay unlocked.
 - Pro adds piston memory levels 2–8 and saving/loading registration files. Recording and everything else stay free.
 
-Unlocking happens in the browser, and the source is public, so it works on the honour system.
+New purchases are checked with Stripe by the licence worker. The page itself is public source, so the unlock in the browser still works partly on trust.
 
 `?reset` in the URL clears saved settings.
