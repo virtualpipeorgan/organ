@@ -971,7 +971,7 @@ const HELP=`<h4>Playing</h4><ul><li>Click or touch keys; many fingers at once wo
 <h4>MIDI</h4><ul><li>Settings → Enable MIDI. With one keyboard, choose “one keyboard” in MIDI keyboards. By channel: 1 Pedal, 2 Choir, 3 Great, 4 Swell, 5 Solo, 6 Echo. CC11 expression, CC64 sustain, CC7 volume, program change 0–9 = generals.</li><li>A MIDI pedalboard whose name contains “pedal” (for example ORGANPEDAL-32, notes C2–G4) always plays the Pedal in one-keyboard and split modes; by channel it uses channel 1.</li></ul>
 <h4>Sound</h4><ul><li>All sound is synthesised in your browser and modelled on real pipe behaviour: each pipe has its own tuning and speech, the wind sways and flutes breathe. It is not made from recordings of the named organs. Use headphones or good speakers for 16′ and 32′ stops.</li>
 <li>No sound on iPhone or iPad? Tap a key once (on older iOS, also turn off the silent switch).</li></ul>`;
-const PRIV=`<p>This page has no accounts, no adverts, no cookies and no analytics.</p><ul><li>Your settings, pistons and Pro unlock are saved only in this browser (localStorage). Clear the site data to remove them.</li>
+const PRIV=`<p>This page has no accounts, no adverts and no cookies.</p><ul><li>Visits are counted with Cloudflare Web Analytics, which sets no cookies and does not track individual visitors. It records the page, the referring site, the browser type and the country of each visit. What you play, record or save is never sent.</li><li>Your settings, pistons and Pro unlock are saved only in this browser (localStorage). Clear the site data to remove them.</li>
 <li>Audio, MIDI and recordings stay on your device. Recordings are created locally and downloaded straight to your computer.</li>
 <li>The page is hosted on GitHub Pages; GitHub may log visitors’ IP addresses for security, as described in GitHub’s privacy statement.</li>
 <li>If you follow a Support or Buy link, that provider’s own privacy policy applies to the payment.</li></ul>`;
@@ -1019,4 +1019,6 @@ READY=1;licenceFromUrl();setAct(DV.G);{const hr=decReg(location.hash);setReg(hr|
 // offline/installable: register the service worker on http(s) only (not file:// or ?reset dev runs)
 try{if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!/[?&]reset(&|$)/.test(location.search))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script>
+<script>/* Cloudflare Web Analytics: cookieless page-view counts, only on the live site (never in local tests) */
+if(location.hostname=='virtualpipeorgan.github.io'){const s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token": "0ae804a84a4c45569c9f0b21d496862d"}';document.body.append(s)}</script>
 </body></html>
