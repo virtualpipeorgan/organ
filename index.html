@@ -1004,8 +1004,8 @@ btn(q,'▶ Famous stops',()=>tour(FAM),'hear each stop from a famous organ on it
   btn(q,'Learn',()=>hyStart('learn'),'each note falls onto its key and waits for you; click again to stop').id='hyle';
   btn(q,'★ Play',()=>hyStart('play'),'play in time: every note is scored Perfect, Good or Miss and you earn up to 3 stars').id='hyp';hs.value=hyToday();hs.title='☀ marks the hymn of the day';hyLabels();
   // class links (teach a hymn without accounts): #h=slug or #h=slug1,slug2 limits the list to those tunes and opens the first one
-  {const m=/^#h=([\w,.'-]+)$/.exec(location.hash),key=t=>t.src.split(/[\/#]/).pop();if(m){const want=m[1].split(',');const keep=HYMNS.map((t,i)=>want.includes(key(t))?i:-1).filter(i=>i>=0);
-   if(keep.length){[...hs.options].forEach(o=>{if(!keep.includes(+o.value))o.remove()});hs.value=keep[0];setTimeout(()=>msg(keep.length>1?TT('class list from your teacher: {n} hymns. Press Learn to start',{n:keep.length}):TT('class list from your teacher: 1 hymn. Press Learn to start')),0)}}
+  {const m=/^#h=([\w,.'-]+)$/.exec(location.hash),key=t=>t.src.split(/[\/#]/).pop();if(m){const want=m[1].split(',');const keep=want.map(w=>HYMNS.findIndex(t=>key(t)==w)).filter((i,j,a)=>i>=0&&a.indexOf(i)==j); // in the order of the link
+   if(keep.length){[...hs.options].forEach(o=>{if(!keep.includes(+o.value))o.remove()});keep.forEach(i=>{const o=[...hs.options].find(o=>+o.value==i);o&&hs.append(o)});hs.value=keep[0];setTimeout(()=>msg(keep.length>1?TT('class list from your teacher: {n} hymns. Press Learn to start',{n:keep.length}):TT('class list from your teacher: 1 hymn. Press Learn to start')),0)}}
    btn(q,'Class link',async()=>{const u=location.origin+location.pathname+'#h='+key(HYMNS[hs.value]);try{await navigator.clipboard.writeText(u);msg(TT('link to this hymn copied: students open it straight into the trainer'))}catch(e){prompt('Copy this link:',u)}},'copy a link that opens this hymn in the trainer, for students or a choir; add more tunes by joining their names with commas after #h=');
    {const ch=hyChal();if(ch)btn(q,'🏆 Challenge',hyChalGo,`${ch.m} challenge: play ${ch.h} ${ch.goal}`).id='chb'}}}}
 btn(q,'Latch',e=>{LATCH^=1;tog(e.currentTarget,LATCH);if(!LATCH)relWhere(h=>h=='L')},'click or tap keys to toggle them on and off, so chords of any size can be built with a mouse or one finger');
@@ -1133,7 +1133,7 @@ onkeyup=e=>{if(e.code=='Space'){if(kfocus(e.target))return;e.preventDefault();se
 const allUp=()=>{for(const c in KD)delete KD[c];relWhere(h=>h[0]=='k'||h[0]=='p');setSus(0)};
 addEventListener('blur',allUp);document.addEventListener('visibilitychange',()=>{if(document.hidden)allUp();else{wake();if(A&&A.state!='running')A.resume().catch(()=>{})}});
 setInterval(()=>{$('st').textContent=TT('{k} keys · {p} pipes · {v} voices · {s} stops',{k:KS.size,p:P.size,v:nosc,s:$('st').dataset.n||0})+(LOAD<.97&&nosc>60?TT(' · audio busy: thinning ensemble'):'')},400);
-READY=1;licenceFromUrl();licenceRecheck();setAct(DV.G);{const hr=decReg(location.hash);setReg(hr||(okReg(SET.reg)?SET.reg:(preset(PRE['Diapason chorus']),getReg())));hr&&msg(TT('registration loaded from a shared link'))}legend();i18n(SET.lang||langAuto());
+READY=1;licenceFromUrl();licenceRecheck();setAct(DV.G);{const hr=decReg(location.hash);setReg(hr||(okReg(SET.reg)?SET.reg:(preset(PRE['Diapason chorus']),getReg())));var HRL=!!hr}legend();i18n(SET.lang||langAuto());if(HRL)msg(TT('registration loaded from a shared link')); // after i18n, so the message is in the chosen language
 
 // offline/installable: register the service worker on http(s) only (not file:// or ?reset dev runs)
 try{if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!/[?&]reset(&|$)/.test(location.search))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
