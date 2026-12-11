@@ -684,6 +684,9 @@ for(const[l,t]of [['de','Registrierung aus einem geteilten Link geladen'],['nl',
 for(const[l,one,many]of [['de','Liste der Lehrkraft: 1 Lied. Drücke Lernen, um zu beginnen','Liste der Lehrkraft: {n} Lieder. Drücke Lernen, um zu beginnen'],['nl','lijst van je leerkracht: 1 lied. Druk op Leren om te beginnen','lijst van je leerkracht: {n} liederen. Druk op Leren om te beginnen'],
  ['fr','liste de votre enseignant : 1 cantique. Appuyez sur Apprendre pour commencer','liste de votre enseignant : {n} cantiques. Appuyez sur Apprendre pour commencer'],['es','lista de tu docente: 1 himno. Pulsa Aprender para empezar','lista de tu docente: {n} himnos. Pulsa Aprender para empezar'],
  ['ja','先生からの一覧：1曲。「練習」を押して始めよう','先生からの一覧：{n}曲。「練習」を押して始めよう']]){I18T[l]['class list from your teacher: 1 hymn. Press Learn to start']=one;I18T[l]['class list from your teacher: {n} hymns. Press Learn to start']=many}
+// status messages: pistons, octave, pieces, recording, copied links
+{const K=["SET is armed: press any piston to store the current registration on memory level {l}", "SET cancelled", "stored {p} on memory level {l}", "memory level {l}", "computer keyboard octave {o}", "registration: {r}", "loading the piece…", "could not load the piece: check your connection", "all piston memories cleared", "link to this hymn copied: students open it straight into the trainer", "link to this registration copied", "recording (small file)… press Stop to save", "recording… press Stop to save a WAV file", "saved {s} s recording"],T={"de": ["SET ist scharf: Drücke einen Setzer, um die aktuelle Registrierung auf Speicherebene {l} zu speichern", "SET abgebrochen", "{p} auf Speicherebene {l} gespeichert", "Speicherebene {l}", "Oktave der Computertastatur {o}", "Registrierung: {r}", "Stück wird geladen…", "Stück konnte nicht geladen werden: Verbindung prüfen", "alle Setzer-Speicher gelöscht", "Link zu diesem Lied kopiert: Schülerinnen und Schüler öffnen ihn direkt im Trainer", "Link zu dieser Registrierung kopiert", "Aufnahme (kleine Datei)… zum Speichern Stopp drücken", "Aufnahme… zum Speichern einer WAV-Datei Stopp drücken", "Aufnahme mit {s} s gespeichert"], "nl": ["SET staat klaar: druk op een piston om de huidige registratie op geheugenniveau {l} op te slaan", "SET geannuleerd", "{p} opgeslagen op geheugenniveau {l}", "geheugenniveau {l}", "octaaf computertoetsenbord {o}", "registratie: {r}", "stuk wordt geladen…", "stuk kon niet worden geladen: controleer je verbinding", "alle pistongeheugens gewist", "link naar dit lied gekopieerd: leerlingen openen hem direct in de trainer", "link naar deze registratie gekopieerd", "opname (klein bestand)… druk op Stop om op te slaan", "opname… druk op Stop om een WAV-bestand op te slaan", "opname van {s} s opgeslagen"], "fr": ["SET armé : appuyez sur un piston pour mémoriser la registration actuelle au niveau de mémoire {l}", "SET annulé", "{p} mémorisé au niveau de mémoire {l}", "niveau de mémoire {l}", "octave du clavier d’ordinateur {o}", "registration : {r}", "chargement de la pièce…", "impossible de charger la pièce : vérifiez votre connexion", "toutes les mémoires de combinaisons effacées", "lien vers ce cantique copié : les élèves l’ouvrent directement dans l’entraînement", "lien vers cette registration copié", "enregistrement (petit fichier)… appuyez sur Stop pour sauvegarder", "enregistrement… appuyez sur Stop pour sauvegarder un fichier WAV", "enregistrement de {s} s sauvegardé"], "es": ["SET activado: pulsa un pistón para guardar la registración actual en el nivel de memoria {l}", "SET cancelado", "{p} guardado en el nivel de memoria {l}", "nivel de memoria {l}", "octava del teclado del ordenador {o}", "registración: {r}", "cargando la obra…", "no se pudo cargar la obra: comprueba tu conexión", "todas las memorias de combinaciones borradas", "enlace a este himno copiado: el alumnado lo abre directamente en el entrenador", "enlace a esta registración copiado", "grabando (archivo pequeño)… pulsa Detener para guardar", "grabando… pulsa Detener para guardar un archivo WAV", "grabación de {s} s guardada"], "ja": ["SETが有効です：ピストンを押すと、今のストップの組み合わせをメモリーレベル{l}に記憶します", "SETを取り消しました", "{p}をメモリーレベル{l}に記憶しました", "メモリーレベル{l}", "パソコンのキーボードのオクターブ {o}", "組み合わせ：{r}", "曲を読み込み中…", "曲を読み込めませんでした：接続を確認してください", "すべてのピストンの記憶を消去しました", "この讃美歌へのリンクをコピーしました：生徒はそのまま練習を始められます", "この組み合わせへのリンクをコピーしました", "録音中（小さいファイル）…「停止」で保存", "録音中…「停止」でWAVファイルを保存", "{s}秒の録音を保存しました"]};for(const l in T)K.forEach((k,i)=>I18T[l][k]=T[l][i])}
+for(const[l,t]of [['de','gleichstufig'],['nl','gelijkzwevend'],['fr','tempérament égal'],['es','igual'],['ja','平均律']])I18N[l]['Equal']=t;
 // ---------- shop: fill these in to monetise. Empty values hide the buttons, and with no `buy` link every Pro feature stays unlocked.
 const SHOP={
 // Stripe Payment Links, made by dev/stripe_setup.py (LIVE links, from stripe_links.live.json). Stripe Managed Payments is merchant of record.
@@ -730,12 +733,12 @@ try{PS=JSON.parse(ls.get(PSK)||'null')||{};const o=ls.get('organ-pistons-v2');
 if(o&&!Object.keys(PS).length){for(const[k,r]of Object.entries(JSON.parse(o)||{}))if(okReg(r))PS[k]={...r,on:r.on.map(sk).filter(Boolean)};ls.set(PSK,JSON.stringify(PS))}}catch(e){PS={}}
 const pk=n=>(LVL>1?'L'+LVL+'/':'')+n,store=()=>ls.set(PSK,JSON.stringify(PS));
 function setArm(x){SETM=x?1:0;$('setb').classList.toggle('set',!!SETM);$('setb').setAttribute('aria-pressed',!!SETM);clearTimeout(armT);
-if(SETM){msg('SET is armed: press any piston to store the current registration on memory level '+LVL);armT=setTimeout(()=>{setArm(0);msg('SET cancelled')},10000)}}
-function pist(name,mk,D,label){if(SETM){PS[pk(name)]=getReg(D);setArm(0);msg(store()?`stored ${label||name} on memory level ${LVL}`:'could not save: this browser is blocking storage');return}
+if(SETM){msg(TT('SET is armed: press any piston to store the current registration on memory level {l}',{l:LVL}));armT=setTimeout(()=>{setArm(0);msg(TT('SET cancelled'))},10000)}}
+function pist(name,mk,D,label){if(SETM){PS[pk(name)]=getReg(D);setArm(0);msg(store()?TT('stored {p} on memory level {l}',{p:label||name,l:LVL}):'could not save: this browser is blocking storage');return}
 const r=PS[pk(name)];setReg(okReg(r)?r:mk(),D);msg((label||name)+(okReg(r)?' (your setting)':''))}
 const gen=i=>{GSEQ=i;pist('G'+(i+1),()=>lvlReg(i+1),null,'General '+(i<9?i+1:'Tutti'))};
 function cancelAll(D){setArm(0);setReg({on:[],cp:[],tr:[],oc:{}},D);msg(D?D.name+' cancelled':'general cancel')}
-function setLvl(n){n=Math.min(8,Math.max(1,n));if(n>1&&!pro()){proDlg('Memory levels 2–8');return}LVL=n;$('lvl').textContent=LVL;msg('memory level '+LVL)}
+function setLvl(n){n=Math.min(8,Math.max(1,n));if(n>1&&!pro()){proDlg('Memory levels 2–8');return}LVL=n;$('lvl').textContent=LVL;msg(TT('memory level {l}',{l:LVL}))}
 const by=(d,l)=>ALL.find(s=>s.d.id==d&&s.label==l);
 function preset(p){setArm(0);if(p.all)return setReg({on:ALL.map(s=>s.key),cp:Object.keys(CPL),tr:[],oc:{}});const on=[];for(const d in p)if(DV[d])for(const l of p[d]){const s=by(d,l);s?on.push(s.key):console.warn('missing',d,l)}setReg({on,cp:p.cp||[],tr:p.tr||[],oc:{}})}
 const PRE={'Diapason chorus':{G:['Open Diapason I 8′','Principal 4′'],W:['Geigen Principal 8′','Rohrflöte 8′','Octave 4′'],C:['Holzgedackt 8′','Principal 4′'],S:['Concert Flute 8′'],E:['Echo Diapason 8′'],P:['Subbass 16′','Octave 8′'],cp:['G>P']},
@@ -813,8 +816,8 @@ btn(bar,'Print registration card',()=>{const r=getReg(),link=location.origin+loc
  w.document.write(`<!doctype html><meta charset=utf-8><title>Registration card</title><style>body{font:14px Georgia,serif;margin:2cm}h1{font-size:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px;text-align:left;vertical-align:top}th{width:20%}small{word-break:break-all;color:#555}</style>
 <h1>Registration card</h1><p>Title / hymn: ______________________ &nbsp; Date: __________</p><table>${rows}</table>${cp}<p>Notes:</p><p>________________________________________________</p><p><small>Open this registration on the Virtual Pipe Organ: ${esc(link)}</small></p>`);w.document.close();w.focus();w.print()},'print the drawn stops and couplers as a card for the music desk or a choir folder');
 btn(bar,'Share registration',async()=>{const u=location.origin+location.pathname+'#r='+encReg(getReg());history.replaceState(null,'',u.slice(location.origin.length));
-try{await navigator.clipboard.writeText(u);msg('link to this registration copied')}catch(e){prompt('Copy this link:',u)}},'copy a link that opens the organ with exactly these stops, couplers and tremulants');
-btn(bar,'Reset pistons',e=>{const b=e.currentTarget;if(b.dataset.c){PS={};store();msg('all piston memories cleared');b.textContent='Reset pistons';delete b.dataset.c;return}
+try{await navigator.clipboard.writeText(u);msg(TT('link to this registration copied'))}catch(e){prompt('Copy this link:',u)}},'copy a link that opens the organ with exactly these stops, couplers and tremulants');
+btn(bar,'Reset pistons',e=>{const b=e.currentTarget;if(b.dataset.c){PS={};store();msg(TT('all piston memories cleared'));b.textContent='Reset pistons';delete b.dataset.c;return}
 b.dataset.c=1;b.textContent='Click again to erase all pistons';setTimeout(()=>{b.textContent='Reset pistons';delete b.dataset.c},4000)},'erase every piston you have set, on all memory levels');
 {const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=SET.letters!=null?!!SET.letters:matchMedia('(pointer:fine)').matches;l.append(c,' computer-key letters on keys');
 c.onchange=()=>{SET.letters=c.checked;saveSoon();legend()};bar.append(l);SET.letters=c.checked}
@@ -931,11 +934,11 @@ function hyNext(){const s=HY;while(s.i<s.notes.length&&s.notes[s.i].p<0)s.i++; /
  if(s.i>=s.notes.length)return hyDone();const o=s.notes[s.i];hyMark(o.p,1);follow(DV.G,o.p);
  msg(TT('{t}: Learn, note {i} of {n}',{t:s.t.t,i:s.i+1,n:s.notes.length})+(s.streak>2?TT(' · streak {s}',{s:s.streak}):''))}
 function hyDone(){const s=HY,n=s.notes.filter(o=>o.p>=0).length;let acc;
- if(s.mode=='learn')acc=n/(n+s.wrong);else acc=(s.hit+.7*s.good)/n;const st=hyStars(acc),k=$('hysel').value,old=hyBest[s.t.src];
+ if(s.mode=='learn')acc=n/(n+s.wrong);else acc=(s.hit+.7*s.good)/(n+s.wrong);const st=hyStars(acc),k=$('hysel').value,old=hyBest[s.t.src];
  const rec=st>0&&(!old||st>old.s||(st==old.s&&acc>old.a));if(rec&&s.mode=='play'){hyBest[s.t.src]={s:st,a:+acc.toFixed(3)};ls.set(HYK,JSON.stringify(hyBest));hyLabels()}
  const t=s.t,mode=s.mode,best=Math.max(s.best,s.streak);hyStop(1);
  const d=E('div');d.innerHTML=`<p class=stars aria-label="${TT('{n} of 3 stars',{n:st})}">${starTxt(st)}</p><p>${TT('<b>{a}%</b> accuracy',{a:Math.round(acc*100)})}`+
-  (mode=='play'?TT(' · {p} perfect, {g} good, {m} missed · best streak {b}',{p:s.hit,g:s.good,m:s.miss,b:best}):s.wrong==1?TT(' · 1 wrong key'):TT(' · {w} wrong keys',{w:s.wrong}))+`</p>`+
+  (mode=='play'?TT(' · {p} perfect, {g} good, {m} missed · best streak {b}',{p:s.hit,g:s.good,m:s.miss,b:best}):'')+(mode=='learn'||s.wrong?s.wrong==1?TT(' · 1 wrong key'):TT(' · {w} wrong keys',{w:s.wrong}):'')+`</p>`+
   (mode=='play'&&rec?`<p class=ok>${TT('New personal best!')}</p>`:'')+(mode=='learn'?`<p>${TT('Ready? Try <b>Play</b> to be scored in time.')}</p>`:st<3?`<p>${TT('Tip: slow the speed down, then build it back up.')}</p>`:'')+
   `<p style="font-size:12px">${TT('{t} ({by}). Melody from {src}, public domain.',{t:t.t,by:t.by,src:`<a href="https://${t.src}" target=_blank rel=noopener>${t.src.split(/[\/#]/)[0]}</a>`})}</p>`;
  {const c=hyChal();if(mode=='play'&&c&&c.i==+k){const u=location.origin+location.pathname+'#h='+t.src.split(/[\/#]/).pop(),txt=TT('I scored {s} on the {m} organ challenge: {h} {g}. Try it: {u}',{s:starTxt(st),m:c.m,h:c.h,g:c.goal,u});
@@ -944,7 +947,7 @@ function hyDone(){const s=HY,n=s.notes.filter(o=>o.p>=0).length;let acc;
  dlg(mode=='play'?TT('{t}: Play result',{t:t.t}):TT('{t}: Learn result',{t:t.t}),d);again.focus()}
 function hyJudge(n){const s=HY,now=performance.now()-s.t0,win=Math.max(160,s.q*.45);let best=null;
  for(const o of s.notes)if(o.st=='todo'&&o.p===n&&Math.abs(now-o.t)<=win&&(!best||Math.abs(now-o.t)<Math.abs(now-best.t)))best=o;
- if(!best){s.wrong++;s.fx.push({p:n,txt:'✗',c:'#ff6b6b',t:performance.now()});return}
+ if(!best){s.wrong++;s.best=Math.max(s.best,s.streak);s.streak=0;s.fx.push({p:n,txt:'✗',c:'#ff6b6b',t:performance.now()});return}
  const e=Math.abs(now-best.t),perfect=e<=Math.max(90,s.q*.18);best.st=perfect?'hit':'good';perfect?s.hit++:s.good++;s.streak++;s.best=Math.max(s.best,s.streak);
  s.fx.push({p:n,txt:perfect?'Perfect':'Good',c:perfect?'#7dff9b':'#ffd36b',t:performance.now()})}
 function hyTick(){const s=HY,now=performance.now()-s.t0,win=Math.max(160,s.q*.45);
@@ -965,7 +968,7 @@ function hyDraw(){const s=HY,c=$('hyc');if(!s||!c||c.hidden)return;if(s.mode=='p
  g.globalAlpha=1;if(s.mode=='play'&&s.streak>=5){g.textAlign='right';g.fillStyle='#ffd36b';g.fillText(`🔥 ${s.streak}`,w-8,18)}
  requestAnimationFrame(hyDraw)}
 const press1=press;press=(S,n,src)=>{press1(S,n,src);const s=HY;if(!s||s.mode=='listen'||src=='sus'||(src&&String(src).startsWith('hy')))return;
- if(s.mode=='play'){hyJudge(n);return}
+ if(s.mode=='play'){if(S!==DV.P)hyJudge(n);return}
  const o=s.notes[s.i];if(o&&n===o.p){hyMark(n,0);s.i++;s.streak++;s.best=Math.max(s.best,s.streak);s.fx.push({p:n,txt:'✓',c:'#7dff9b',t:performance.now()});hyNext()}
  else{s.wrong++;s.best=Math.max(s.best,s.streak);s.streak=0;s.fx.push({p:n,txt:'✗',c:'#ff6b6b',t:performance.now()});
   if(o)msg(TT(o.p>n?'{t}: not that key. Go higher, to the right: the lit key':'{t}: not that key. Go lower, to the left: the lit key',{t:s.t.t}))}};
@@ -973,12 +976,12 @@ const press1=press;press=(S,n,src)=>{press1(S,n,src);const s=HY;if(!s||s.mode=='
 // ---------- music desk: display and quick controls
 {const q=$('deskc');
 const rl=E('select');rl.id='reglib';rl.setAttribute('aria-label','registration library');rl.append(new Option('Registration library…',''));for(const k in PRE)rl.append(new Option(k,k));
-rl.onchange=()=>{if(rl.value){preset(PRE[rl.value]);msg('registration: '+rl.value)}rl.value='';rl.blur()};q.append(rl);
+rl.onchange=()=>{if(rl.value){preset(PRE[rl.value]);msg(TT('registration: {r}',{r:rl.value}))}rl.value='';rl.blur()};q.append(rl);
 // public-domain organ pieces (deploy/demos.json, from Mutopia MIDI): the lowest track plays on the Pedal, the others on the Great
 {let DM=null,dmRun=0;const ds=E('select');ds.id='dmsel';ds.setAttribute('aria-label','famous organ piece');[['0','Bach: Toccata and Fugue in D minor'],['1','Buxtehude: Toccata in D minor'],['2','Bach (attr.): In dulci jubilo (Christmas)'],['3','Bach: Vom Himmel hoch (Christmas)'],['4','Handel: La Réjouissance (Royal Fireworks)']].forEach(([v,l])=>ds.append(new Option(l,v)));ds.onchange=()=>ds.blur();
  const stopDm=()=>{dmRun++;relWhere(h=>h.startsWith('dm'));if(DM&&DM.reg)setReg(DM.reg);DM=null;$('dmb').classList.remove('on');$('dmb').textContent='▶ Play piece'};
- const playDm=async()=>{if(DM){stopDm();msg('');return}track('demo');init();if(!A)return;const id=++dmRun,b=$('dmb');b.classList.add('on');b.textContent='■ Stop';msg('loading the piece…');
-  try{window.DEMOS=window.DEMOS||(await (await fetch('demos.json',{cache:'no-cache'})).json()).demos}catch(e){msg('could not load the piece: check your connection');b.classList.remove('on');b.textContent='▶ Play piece';return}
+ const playDm=async()=>{if(DM){stopDm();msg('');return}track('demo');init();if(!A)return;const id=++dmRun,b=$('dmb');b.classList.add('on');b.textContent='■ Stop';msg(TT('loading the piece…'));
+  try{window.DEMOS=window.DEMOS||(await (await fetch('demos.json',{cache:'no-cache'})).json()).demos}catch(e){msg(TT('could not load the piece: check your connection'));b.classList.remove('on');b.textContent='▶ Play piece';return}
   if(id!==dmRun)return;if(!DEMOS[+ds.value]){msg('this piece needs a page reload');b.classList.remove('on');b.textContent='▶ Play piece';return}const d=DEMOS[+ds.value],q=60000/d.bpm/48,ev=[],lo=d.tr.map(t=>{let m=1e9;for(let i=2;i<t.length;i+=3)m=Math.min(m,t[i]);return m}),ped=d.ped??lo.indexOf(Math.min(...lo));
   d.tr.forEach((t,k)=>{const D=k===ped?DV.P:DV.G;let at=0;for(let i=0;i<t.length;i+=3){at+=t[i];ev.push([at*q,1,D,t[i+2],k],[(at+t[i+1])*q-8,0,D,t[i+2],k])}});ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   DM={reg:getReg(),id};preset(PRE[d.pre]||PRE['Organo pleno']);msg(`${d.t} (${d.by}). Score: Mutopia Project, ${d.lic}`);const t0=performance.now();let i=0;
@@ -994,7 +997,7 @@ btn(q,'▶ Famous stops',()=>tour(FAM),'hear each stop from a famous organ on it
   // class links (teach a hymn without accounts): #h=slug or #h=slug1,slug2 limits the list to those tunes and opens the first one
   {const m=/^#h=([\w,.'-]+)$/.exec(location.hash),key=t=>t.src.split(/[\/#]/).pop();if(m){const want=m[1].split(',');const keep=HYMNS.map((t,i)=>want.includes(key(t))?i:-1).filter(i=>i>=0);
    if(keep.length){[...hs.options].forEach(o=>{if(!keep.includes(+o.value))o.remove()});hs.value=keep[0];setTimeout(()=>msg(keep.length>1?TT('class list from your teacher: {n} hymns. Press Learn to start',{n:keep.length}):TT('class list from your teacher: 1 hymn. Press Learn to start')),0)}}
-   btn(q,'Class link',async()=>{const u=location.origin+location.pathname+'#h='+key(HYMNS[hs.value]);try{await navigator.clipboard.writeText(u);msg('link to this hymn copied: students open it straight into the trainer')}catch(e){prompt('Copy this link:',u)}},'copy a link that opens this hymn in the trainer, for students or a choir; add more tunes by joining their names with commas after #h=');
+   btn(q,'Class link',async()=>{const u=location.origin+location.pathname+'#h='+key(HYMNS[hs.value]);try{await navigator.clipboard.writeText(u);msg(TT('link to this hymn copied: students open it straight into the trainer'))}catch(e){prompt('Copy this link:',u)}},'copy a link that opens this hymn in the trainer, for students or a choir; add more tunes by joining their names with commas after #h=');
    {const ch=hyChal();if(ch)btn(q,'🏆 Challenge',hyChalGo,`${ch.m} challenge: play ${ch.h} ${ch.goal}`).id='chb'}}}}
 btn(q,'Latch',e=>{LATCH^=1;tog(e.currentTarget,LATCH);if(!LATCH)relWhere(h=>h=='L')},'click or tap keys to toggle them on and off, so chords of any size can be built with a mouse or one finger');
 btn(q,'Panic',()=>halt(),'silence everything (Esc)','danger');
@@ -1029,16 +1032,16 @@ if(REC.on){REC.on=0;clearInterval(REC.t);b.classList.remove('rec');b.textContent
  REC.tap.disconnect(REC.node);REC.node.port.onmessage=null;saveWav();return}
 if(SET.recfmt=='small'&&window.MediaRecorder&&A.createMediaStreamDestination){const ty=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x));
  if(ty){REC.ms=REC.ms||A.createMediaStreamDestination();REC.tap.connect(REC.ms);REC.mc=[];REC.mr=new MediaRecorder(REC.ms.stream,{mimeType:ty,audioBitsPerSecond:160000});REC.mr.ondataavailable=e=>e.data.size&&REC.mc.push(e.data);
-  REC.mr.start(1000);REC.on=1;REC.t0=Date.now();b.classList.add('rec');REC.t=setInterval(()=>{const s=(Date.now()-REC.t0)/1000|0;b.textContent=`■ Stop ${s/60|0}:${String(s%60).padStart(2,'0')}`;if(s>=1800)recToggle()},500);msg('recording (small file)… press Stop to save');return}}
+  REC.mr.start(1000);REC.on=1;REC.t0=Date.now();b.classList.add('rec');REC.t=setInterval(()=>{const s=(Date.now()-REC.t0)/1000|0;b.textContent=`■ Stop ${s/60|0}:${String(s%60).padStart(2,'0')}`;if(s>=1800)recToggle()},500);msg(TT('recording (small file)… press Stop to save'));return}}
 if(!A.audioWorklet){msg('Recording needs a newer browser (AudioWorklet).');return}
 try{if(!REC.mod){await A.audioWorklet.addModule(URL.createObjectURL(new Blob([RECW],{type:'text/javascript'})));REC.mod=1}}catch(x){msg('Recording could not start: '+x.message);return}
 REC.node=REC.node||new AudioWorkletNode(A,'rec',{numberOfInputs:1,numberOfOutputs:0,channelCount:2,channelCountMode:'explicit'});REC.ch=[];REC.n=0;REC.on=1;REC.t0=Date.now();
 REC.node.port.onmessage=e=>{const[l,r]=e.data,x=new Int16Array(l.length*2);for(let i=0;i<l.length;i++){x[2*i]=Math.max(-1,Math.min(1,l[i]))*32767;x[2*i+1]=Math.max(-1,Math.min(1,r[i]))*32767}REC.ch.push(x);REC.n+=l.length;
 if(REC.n>A.sampleRate*1800)recToggle()}; // 30-minute cap (~350 MB)
-REC.tap.connect(REC.node);b.classList.add('rec');REC.t=setInterval(()=>{const s=(Date.now()-REC.t0)/1000|0;b.textContent=`■ Stop ${s/60|0}:${String(s%60).padStart(2,'0')}`},500);msg('recording… press Stop to save a WAV file')}
+REC.tap.connect(REC.node);b.classList.add('rec');REC.t=setInterval(()=>{const s=(Date.now()-REC.t0)/1000|0;b.textContent=`■ Stop ${s/60|0}:${String(s%60).padStart(2,'0')}`},500);msg(TT('recording… press Stop to save a WAV file'))}
 // download a recording, then offer a caption with a link to the exact registration, ready to paste into a post
 function dl(blob,ext,secs){const url=URL.createObjectURL(blob),a=E('a');a.href=url;a.download='organ-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
- msg(`saved ${secs.toFixed(1)} s recording`);const n=ALL.filter(s=>s.on).length,link=location.origin+location.pathname+'#r='+encReg(getReg()),cap=`Played on a free pipe organ in the browser (${n} stops drawn). Try this registration: ${link}`;
+ msg(TT('saved {s} s recording',{s:secs.toFixed(1)}));const n=ALL.filter(s=>s.on).length,link=location.origin+location.pathname+'#r='+encReg(getReg()),cap=`Played on a free pipe organ in the browser (${n} stops drawn). Try this registration: ${link}`;
  const d=E('div');d.innerHTML='<p>Your recording is downloading. For a post, here is a caption with a link that opens the organ with these stops:</p>';const ta=E('textarea');ta.value=cap;ta.rows=4;ta.style.width='100%';ta.readOnly=true;ta.setAttribute('aria-label','caption');d.append(ta);
  btn(d,'Copy caption',async()=>{try{await navigator.clipboard.writeText(cap);msg('caption copied')}catch(e){ta.select()}});if(!SET.nocap)dlg('Recording saved',d)}
 function saveWav(){const sr=A.sampleRate,n=REC.n,h=new DataView(new ArrayBuffer(44)),w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
@@ -1110,7 +1113,7 @@ if((c=='Enter'||c=='Space')&&kfocus(tg)){if(tg.getAttribute('role')=='button'){e
 if(c=='Space'){e.preventDefault();setSus(1);return}
 if(c=='ArrowLeft'||c=='ArrowRight'){e.preventDefault();const D=ACT.box?ACT:DV[shoe];setExp(D,D.exp+(c=='ArrowLeft'?-.05:.05));msg(D.name+' shoe '+Math.round(D.exp*100)+'%');return}
 if(e.repeat){if(LOW.includes(c)||UP.includes(c))e.preventDefault();return}
-if(c=='ArrowUp'||c=='ArrowDown'){e.preventDefault();OCT=Math.max(-2,Math.min(2,OCT+(c=='ArrowUp'?1:-1)));msg('computer keyboard octave '+(OCT>0?'+':'')+OCT);legend();return}
+if(c=='ArrowUp'||c=='ArrowDown'){e.preventDefault();OCT=Math.max(-2,Math.min(2,OCT+(c=='ArrowUp'?1:-1)));msg(TT('computer keyboard octave {o}',{o:(OCT>0?'+':'')+OCT}));legend();return}
 if(c=='PageUp'||c=='PageDown'){e.preventDefault();setAct(MANS[(MANS.indexOf(ACT)+(c=='PageUp'?1:MANS.length-1))%MANS.length]);return}
 if(c=='BracketRight'||c=='BracketLeft'){e.preventDefault();gen(c=='BracketRight'?Math.min(9,GSEQ+1):Math.max(0,GSEQ-1));return}
 if(c=='Escape'){if(!document.querySelector('dialog[open]'))halt();return} // Esc closing a dialog must not also cut held notes
