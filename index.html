@@ -551,7 +551,7 @@ cg.gain.setValueAtTime(CHIFF*.4*(.5+S.br),t);cg.gain.exponentialRampToValueAtTim
 return ps}
 const hl=(S,n,x)=>S.keys[n]&&S.keys[n].classList.toggle('d',!!x),real=e=>e.h.size>(e.h.has('sus')?1:0),
 drop=(k,e)=>{KS.delete(k);e.ps.forEach(p=>pipeOff(p));brOff(e.br);hl(e.S,e.n,0)};
-function press(S,n,src='x'){if(n<S.lo||n>S.hi)return;init();if(!A)return;const k=S.i+':'+n;let e=KS.get(k); // no key outside the compass
+function press(S,n,src='x'){if(n<S.lo||n>S.hi)return;if(/^[pkmL]/.test(src)&&typeof track=='function')track('note');init();if(!A)return;const k=S.i+':'+n;let e=KS.get(k); // no key outside the compass
 if(e&&!real(e)){drop(k,e);e=null} // re-striking a sustained key re-articulates it
 if(!e){if(nosc>NMAX)for(const[k2,e2]of [...KS])if(!real(e2)){drop(k2,e2);if(nosc<=NMAX*.8)break} // only ever steal sustained-but-released keys
 const ps=engage(S,n,1);KS.set(k,e={S,n,h:new Set,ps,br:breath(S,n,ps.br)})}
@@ -814,7 +814,7 @@ const CHAL=[['Dix','on gentle flutes',['G:Claribel Flute 8′','G:Koppelflöte 4
 ['Sine Nomine','for All Saints, on full organ',['G:Open Diapason I 8′','G:Principal 4′','G:Fifteenth 2′','G:Mixture IV-V','G:Trumpet 8′','W:Open Diapason 8′','W:Mixture III','W:Trumpet 8′','P:Open Diapason 16′','P:Octave 8′','P:Trombone 16′'],['W>G','G>P']],
 ['Adeste Fideles','for Christmas, on full organ',['G:Open Diapason I 8′','G:Principal 4′','G:Fifteenth 2′','G:Mixture IV-V','G:Trumpet 8′','W:Open Diapason 8′','W:Mixture III','W:Trumpet 8′','P:Open Diapason 16′','P:Octave 8′','P:Trombone 16′'],['W>G','G>P']]];
 function hyChal(ms=Date.now()){const m=new Date(ms).getUTCMonth(),[h,goal,on,cp,tr]=CHAL[m],i=HYMNS.findIndex(t=>t.t==h);return i<0?null:{m:MON[m],i,h,goal,reg:{on,cp,tr:tr||[],oc:{}}}}
-function hyChalGo(){const c=hyChal();if(!c)return;HY&&hyStop();$('hysel').value=c.i;setReg(c.reg);msg(`${c.m} challenge: play ${c.h} ${c.goal}. Press ★ Play and aim for 3 stars`)}
+function hyChalGo(){const c=hyChal();if(!c)return;track('challenge');HY&&hyStop();$('hysel').value=c.i;setReg(c.reg);msg(`${c.m} challenge: play ${c.h} ${c.goal}. Press ★ Play and aim for 3 stars`)}
 const hyToday=(ms=Date.now())=>{const d=Math.floor(ms/864e5),s=hySeason(ms);return s?s.pool[d%s.pool.length]:d%HYMNS.length};
 function hyLabels(){const s=$('hysel');if(!s)return;[...s.options].forEach((o,i)=>{const t=HYMNS[i],b=hyBest[t.src];o.textContent=(i==hyToday()?'☀ '+(hySeason()?hySeason().n+': ':''):'')+(b?starTxt(b.s)+' ':'')+t.t+(t.w?' – '+t.w:'')})}
 function hyCanvas(){let c=$('hyc');if(!c){c=E('canvas');c.id='hyc';c.setAttribute('aria-hidden','true');DV.G.mw.before(c)} // right above the Great, so notes land on the keys you play
@@ -822,7 +822,7 @@ function hyCanvas(){let c=$('hyc');if(!c){c=E('canvas');c.id='hyc';c.setAttribut
 function hyStop(quiet){if(!HY)return;hyRun++;relWhere(h=>h.startsWith('hy'));for(let n=0;n<128;n++)hyMark(n,0);if(HY.reg)setReg(HY.reg);
  HY=null;['hyl','hyle','hyp'].forEach(i=>$(i)&&$(i).classList.remove('on'));const c=$('hyc');if(c)c.hidden=true;if(!quiet)msg('')}
 const hySpeed=()=>+($('hysp')?.value||1),hyQ=t=>60000/(t.bpm||88)/hySpeed(); // ms per quarter note
-function hyStart(mode){const t=HYMNS[$('hysel').value];if(!t)return;if(HY){const m=HY.mode;hyStop();if(m==mode)return}init();if(!A)return;
+function hyStart(mode){const t=HYMNS[$('hysel').value];if(!t)return;track('hy_'+mode);if(HY){const m=HY.mode;hyStop();if(m==mode)return}init();if(!A)return;
  const q=hyQ(t);let at=0;const notes=t.n.map(([p,b])=>{const o={p,b,t:at,st:p<0?'rest':'todo'};at+=b*q;return o});
  HY={mode,t,notes,q,i:0,len:at,t0:performance.now()+(mode=='play'?4*q:0),streak:0,best:0,hit:0,good:0,miss:0,wrong:0,fx:[],id:++hyRun,reg:mode=='listen'?getReg():null};
  $({listen:'hyl',learn:'hyle',play:'hyp'}[mode]).classList.add('on');
@@ -880,7 +880,7 @@ rl.onchange=()=>{if(rl.value){preset(PRE[rl.value]);msg('registration: '+rl.valu
 // public-domain organ pieces (deploy/demos.json, from Mutopia MIDI): the lowest track plays on the Pedal, the others on the Great
 {let DM=null,dmRun=0;const ds=E('select');ds.id='dmsel';ds.setAttribute('aria-label','famous organ piece');[['0','Bach: Toccata and Fugue in D minor'],['1','Buxtehude: Toccata in D minor'],['2','Bach (attr.): In dulci jubilo (Christmas)'],['3','Bach: Vom Himmel hoch (Christmas)'],['4','Handel: La Réjouissance (Royal Fireworks)']].forEach(([v,l])=>ds.append(new Option(l,v)));ds.onchange=()=>ds.blur();
  const stopDm=()=>{dmRun++;relWhere(h=>h.startsWith('dm'));if(DM&&DM.reg)setReg(DM.reg);DM=null;$('dmb').classList.remove('on');$('dmb').textContent='▶ Play piece'};
- const playDm=async()=>{if(DM){stopDm();msg('');return}init();if(!A)return;const id=++dmRun,b=$('dmb');b.classList.add('on');b.textContent='■ Stop';msg('loading the piece…');
+ const playDm=async()=>{if(DM){stopDm();msg('');return}track('demo');init();if(!A)return;const id=++dmRun,b=$('dmb');b.classList.add('on');b.textContent='■ Stop';msg('loading the piece…');
   try{window.DEMOS=window.DEMOS||(await (await fetch('demos.json',{cache:'no-cache'})).json()).demos}catch(e){msg('could not load the piece: check your connection');b.classList.remove('on');b.textContent='▶ Play piece';return}
   if(id!==dmRun)return;if(!DEMOS[+ds.value]){msg('this piece needs a page reload');b.classList.remove('on');b.textContent='▶ Play piece';return}const d=DEMOS[+ds.value],q=60000/d.bpm/48,ev=[],lo=d.tr.map(t=>{let m=1e9;for(let i=2;i<t.length;i+=3)m=Math.min(m,t[i]);return m}),ped=d.ped??lo.indexOf(Math.min(...lo));
   d.tr.forEach((t,k)=>{const D=k===ped?DV.P:DV.G;let at=0;for(let i=0;i<t.length;i+=3){at+=t[i];ev.push([at*q,1,D,t[i+2],k],[(at+t[i+1])*q-8,0,D,t[i+2],k])}});ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
@@ -926,7 +926,7 @@ hook();MA.onstatechange=e=>{if(e.port&&e.port.state=='disconnected')relWhere(h=>
 // ---------- recording to WAV (free since 2026-11-23; free rivals record too): an AudioWorklet copies the master output; samples are kept as 16-bit to save memory
 const REC={on:0};
 const RECW="registerProcessor('rec',class extends AudioWorkletProcessor{process(i){const c=i[0];if(c&&c.length)this.port.postMessage([c[0].slice(0),(c[1]||c[0]).slice(0)]);return true}})";
-async function recToggle(){init();if(!A)return;const b=$('recb');
+async function recToggle(){init();if(!A)return;const b=$('recb');if(!REC.on)track('record');
 if(REC.on){REC.on=0;clearInterval(REC.t);b.classList.remove('rec');b.textContent='● Record';
  if(REC.mr){const mr=REC.mr;REC.mr=null;mr.onstop=()=>{REC.tap.disconnect(REC.ms);const ty=mr.mimeType||'audio/webm',bl=new Blob(REC.mc,{type:ty});REC.mc=[];dl(bl,ty.includes('mp4')?'m4a':ty.includes('ogg')?'ogg':'webm',(Date.now()-REC.t0)/1000)};mr.stop();return}
  REC.tap.disconnect(REC.node);REC.node.port.onmessage=null;saveWav();return}
@@ -956,7 +956,12 @@ f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());if(d.app!==
 if(d.pistons&&typeof d.pistons=='object')for(const[k,r]of Object.entries(d.pistons))if(okReg(r))PS[k]={...r,on:r.on.map(sk).filter(Boolean)};store();if(okReg(d.registration))setReg(d.registration);msg('loaded '+f.files[0].name)}catch(x){msg('could not load file: '+x.message)}};f.click()}
 // ---------- dialogs: Pro, support, help, privacy, terms
 function proUI(){const b=$('prob');b.hidden=!SHOP.buy;b.textContent=pro()?'Pro ✓':'Pro'+(SHOP.price?' · '+SHOP.price:'');$('supb').hidden=!SHOP.support;if(SHOP.support)$('supb').href=SHOP.support}
-function proDlg(why){const d=E('div');d.innerHTML=`${why?`<p><b>${why}</b> is part of Pro.</p>`:''}<p>The organ itself stays free: every stop, coupler, piston (memory level 1), MIDI, recording to WAV and all the sound settings.
+// usage counts (M8): on the live host only, each event name at most once per page load; sends the name only (no id, no cookie)
+let TRK=location.hostname=='virtualpipeorgan.github.io';const TRKD=new Set();
+function track(n){if(!TRK||!SHOP.licence||TRKD.has(n))return;TRKD.add(n);try{navigator.sendBeacon(SHOP.licence+'/e',n)}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.href;
+ for(const k of ['buy','site','sub'])if(SHOP[k]&&h==SHOP[k])track('buy_'+k)},true);
+function proDlg(why){track('pro_open');const d=E('div');d.innerHTML=`${why?`<p><b>${why}</b> is part of Pro.</p>`:''}<p>The organ itself stays free: every stop, coupler, piston (memory level 1), MIDI, recording to WAV and all the sound settings.
 Pro is how players support its development, and it adds tools for regular practice:</p><ul><li>Memory levels 2–8: eight complete sets of pistons</li><li>Save and load registration files to move your pistons between browsers or share them</li></ul>`;
 if(pro()){d.append(E('p','ok','Pro is unlocked in this browser. Thank you!'));if(PROL&&SHOP.licence){const lp=E('p','','Your licence link unlocks Pro on your other devices (for a church licence, on all of its devices). Keep it private. ');btn(lp,'Copy licence link',async()=>{const l=licLink();try{await navigator.clipboard.writeText(l);msg('licence link copied')}catch(e){prompt('Copy your licence link:',l)}}).id='licl';d.append(lp)}}
 else{const by=E('a','buy','Buy Pro'+(SHOP.price?' – '+SHOP.price:''));by.href=SHOP.buy;by.target='_blank';by.rel='noopener';
@@ -976,7 +981,7 @@ const HELP=`<h4>Playing</h4><ul><li>Click or touch keys; many fingers at once wo
 <h4>MIDI</h4><ul><li>Settings → Enable MIDI. With one keyboard, choose “one keyboard” in MIDI keyboards. By channel: 1 Pedal, 2 Choir, 3 Great, 4 Swell, 5 Solo, 6 Echo. CC11 expression, CC64 sustain, CC7 volume, program change 0–9 = generals.</li><li>A MIDI pedalboard whose name contains “pedal” (for example ORGANPEDAL-32, notes C2–G4) always plays the Pedal in one-keyboard and split modes; by channel it uses channel 1.</li></ul>
 <h4>Sound</h4><ul><li>All sound is synthesised in your browser and modelled on real pipe behaviour: each pipe has its own tuning and speech, the wind sways and flutes breathe. It is not made from recordings of the named organs. Use headphones or good speakers for 16′ and 32′ stops.</li>
 <li>No sound on iPhone or iPad? Tap a key once (on older iOS, also turn off the silent switch).</li></ul>`;
-const PRIV=`<p>This page has no accounts, no adverts and no cookies.</p><ul><li>Visits are counted with Cloudflare Web Analytics, which sets no cookies and does not track individual visitors. It records the page, the referring site, the browser type and the country of each visit. What you play, record or save is never sent.</li><li>Your settings, pistons and Pro unlock are saved only in this browser (localStorage). Clear the site data to remove them.</li>
+const PRIV=`<p>This page has no accounts, no adverts and no cookies.</p><ul><li>Visits are counted with Cloudflare Web Analytics, which sets no cookies and does not track individual visitors. It records the page, the referring site, the browser type and the country of each visit. What you play, record or save is never sent.</li><li>A few actions are also counted, without any identifier: starting the organ, the first note, the hymn trainer, the challenge, a demo piece, recording, opening Pro and following a payment link. Only the action name is sent, at most once per visit, and only a daily total per action is kept.</li><li>Your settings, pistons and Pro unlock are saved only in this browser (localStorage). Clear the site data to remove them.</li>
 <li>Audio, MIDI and recordings stay on your device. Recordings are created locally and downloaded straight to your computer.</li>
 <li>The page is hosted on GitHub Pages; GitHub may log visitors’ IP addresses for security, as described in GitHub’s privacy statement.</li>
 <li>If you follow a Support or Buy link, that provider’s own privacy policy applies to the payment.</li></ul>`;
@@ -989,7 +994,7 @@ $('lvlm').onclick=()=>setLvl(LVL-1);$('lvlp').onclick=()=>setLvl(LVL+1);proUI();
 let WL=null;const wake=async()=>{try{if('wakeLock' in navigator&&!document.hidden)WL=await navigator.wakeLock.request('screen')}catch(e){}};
 function hideStart(){const s=$('start');if(s&&!s.hidden){s.hidden=true;wake();if(SET.midi&&navigator.permissions)navigator.permissions.query({name:'midi'}).then(p=>p.state=='granted'&&midiOn(0)).catch(()=>{})}}
 function fail(m){const s=$('start');s.hidden=false;$('startm').textContent=m;$('go').hidden=true;console.error(m)}
-$('go').onclick=()=>{init();if(A)A.resume().then(hideStart,()=>{});hideStart()};
+$('go').onclick=()=>{track('start');init();if(A)A.resume().then(hideStart,()=>{});hideStart()};
 // any gesture also unlocks audio (iOS needs touchend/click, not pointerdown), and 'interrupted' contexts are resumed
 for(const ev of ['pointerup','touchend','keydown','click'])addEventListener(ev,()=>{if(A&&A.state!='running')A.resume().catch(()=>{})},{capture:true,passive:true});
 document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('button,.k'))e.preventDefault()}); // mouse clicks don't steal focus, so Space stays "sustain"
