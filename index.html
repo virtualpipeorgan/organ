@@ -676,6 +676,9 @@ for(const[l,t]of [['de','So wird gespielt'],['nl','Zo speel je'],['fr','Comment 
  const cnt={de:['{k} Tasten · {p} Pfeifen · {v} Stimmen · {s} Register',' · Audio ausgelastet: Ensemble ausgedünnt'],nl:['{k} toetsen · {p} pijpen · {v} stemmen · {s} registers',' · audio druk: ensemble uitgedund'],
  fr:['{k} touches · {p} tuyaux · {v} voix · {s} jeux',' · audio saturé : ensemble allégé'],es:['{k} teclas · {p} tubos · {v} voces · {s} registros',' · audio saturado: conjunto aligerado'],ja:['{k}鍵 · パイプ{p} · ボイス{v} · ストップ{s}',' · 処理が重いため音を間引き中']};
  for(const l in add){Object.assign(I18N[l],add[l]);I18T[l]['{k} keys · {p} pipes · {v} voices · {s} stops']=cnt[l][0];I18T[l][' · audio busy: thinning ensemble']=cnt[l][1]}}
+for(const[l,h,lo]of [['de','{t}: nicht diese Taste. Höher, also nach rechts: zur leuchtenden Taste','{t}: nicht diese Taste. Tiefer, also nach links: zur leuchtenden Taste'],['nl','{t}: niet deze toets. Hoger, naar rechts: de verlichte toets','{t}: niet deze toets. Lager, naar links: de verlichte toets'],
+ ['fr','{t} : pas cette touche. Plus haut, vers la droite : la touche allumée','{t} : pas cette touche. Plus bas, vers la gauche : la touche allumée'],['es','{t}: esa tecla no. Más aguda, hacia la derecha: la tecla iluminada','{t}: esa tecla no. Más grave, hacia la izquierda: la tecla iluminada'],
+ ['ja','{t}：その鍵ではありません。もっと高く、右へ：光っている鍵','{t}：その鍵ではありません。もっと低く、左へ：光っている鍵']]){I18T[l]['{t}: not that key. Go higher, to the right: the lit key']=h;I18T[l]['{t}: not that key. Go lower, to the left: the lit key']=lo}
 // ---------- shop: fill these in to monetise. Empty values hide the buttons, and with no `buy` link every Pro feature stays unlocked.
 const SHOP={
 // Stripe Payment Links, made by dev/stripe_setup.py (LIVE links, from stripe_links.live.json). Stripe Managed Payments is merchant of record.
@@ -957,7 +960,8 @@ function hyDraw(){const s=HY,c=$('hyc');if(!s||!c||c.hidden)return;if(s.mode=='p
 const press1=press;press=(S,n,src)=>{press1(S,n,src);const s=HY;if(!s||s.mode=='listen'||src=='sus'||(src&&String(src).startsWith('hy')))return;
  if(s.mode=='play'){hyJudge(n);return}
  const o=s.notes[s.i];if(o&&n===o.p){hyMark(n,0);s.i++;s.streak++;s.best=Math.max(s.best,s.streak);s.fx.push({p:n,txt:'✓',c:'#7dff9b',t:performance.now()});hyNext()}
- else{s.wrong++;s.best=Math.max(s.best,s.streak);s.streak=0;s.fx.push({p:n,txt:'✗',c:'#ff6b6b',t:performance.now()})}};
+ else{s.wrong++;s.best=Math.max(s.best,s.streak);s.streak=0;s.fx.push({p:n,txt:'✗',c:'#ff6b6b',t:performance.now()});
+  if(o)msg(TT(o.p>n?'{t}: not that key. Go higher, to the right: the lit key':'{t}: not that key. Go lower, to the left: the lit key',{t:s.t.t}))}};
 
 // ---------- music desk: display and quick controls
 {const q=$('deskc');
