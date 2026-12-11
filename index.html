@@ -34,7 +34,7 @@ background:radial-gradient(circle at 38% 32%,#fffdf4,#eee3c8 55%,#bba984);border
 .k.fl{color:#163f73}.k.st{color:#1e5124}.k.rd{color:#a3121a}.k.pc{color:#0a5f5a}
 .k.on{transform:translateY(-3px) scale(1.07);box-shadow:0 0 0 3px var(--gold),0 6px 0 #0a0603,0 8px 14px #000c;background:radial-gradient(circle at 38% 32%,#fff,#fff2cf 55%,#d8bf86)}
 .k.cr{box-shadow:0 0 0 3px #8a7cff,0 2px 0 #0a0603}.k.hit{outline:3px dashed #6cf;outline-offset:2px}.k:hover{filter:brightness(1.06)}
-body.small .k{width:46px;height:46px}body.small .k b{font-size:6.6px}body.small .k.lg b,body.small .k.xl b{font-size:5.6px}body.small .kg{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}body.big .k{width:84px;height:84px;padding:6px}body.big .k b{font-size:12.6px}body.big .k.lg b{font-size:10.6px}body.big .k.xl b{font-size:9.4px}body.big .k small{font-size:13px}body.big .kg{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+body.small .k{width:46px;height:46px}body.small .k b{font-size:6.6px}body.small .k.lg b,body.small .k.xl b{font-size:5.6px}body.small .kg{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}body.big .k{width:84px;height:84px;padding:6px}body.big .k b{font-size:12.6px}body.big .k.lg b{font-size:10.6px}body.big .k.xl b{font-size:9.4px}body.big .k small{font-size:13px}body.big .kg{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}body.big .tab{font-size:13px;padding:5px 8px}body.big .pist{width:32px;height:27px;font-size:13px}body.big .toe{min-width:36px;height:36px;font-size:13px}body.big .jamb h3{font-size:17px}
 .tabs{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;justify-content:center}
 .tab{background:linear-gradient(#f6eed8,#d9cba6);color:#222;border:1px solid #1c1108;border-radius:3px;font:600 9px Georgia,serif;padding:3px 5px;margin:0;min-width:60px;box-shadow:0 2px 0 #0a0603}
 .tab.on{background:linear-gradient(#ffe7a6,#e0b357);box-shadow:0 0 0 2px var(--gold);transform:translateY(1px)}.tab.cr{box-shadow:0 0 0 2px #8a7cff}
@@ -97,7 +97,7 @@ dialog input{background:#111;color:#eee;border:1px solid #555;border-radius:4px;
 .mrow{grid-template-columns:22px 1fr 0}.cheek span{display:none}header h1{font-size:15px}.ct input[type=range]{width:80px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #gos{background:none;border:0;color:inherit;text-decoration:underline;font-size:14px;margin-top:8px;cursor:pointer;padding:8px}
-body.simple #lcd,body.simple .thumb,body.simple #knee,body.simple #mans .man:not([data-d=G]),body.simple .jamb .div:not([data-d=G]):not([data-d=P]),body.simple .jamb .tabs,body.simple #latb,body.simple #reglib,body.simple #expb,body.simple #impb{display:none}
+body.simple #lcd,body.simple .thumb,body.simple #knee,body.simple #mans .man:not([data-d=G]),body.simple .jamb .div:not([data-d=G]):not([data-d=P]),body.simple .jamb .tabs,body.simple #latb,body.simple #reglib,body.simple #expb,body.simple #impb,body.simple #prob{display:none}
 body.simple #hint,body.simple #st{display:none}@media(max-width:700px){body.simple #console{grid-template-areas:"c" "r" "l"}}
 html:lang(ja) body{word-break:auto-phrase;line-break:strict}</style>
 </head><body>
@@ -849,7 +849,8 @@ c.onchange=()=>{SET.letters=c.checked;saveSoon();legend()};bar.append(l);SET.let
 {const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=!!SET.small;l.append(c,' small stop knobs');c.onchange=()=>{SET.small=c.checked;document.body.classList.toggle('small',c.checked);saveSoon()};bar.append(l);document.body.classList.toggle('small',!!SET.small)}{const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=!!SET.big;l.append(c,' large stop knobs (projector)');l.title='bigger knobs and stop names, readable on a projector or a large screen';c.onchange=()=>{SET.big=c.checked;document.body.classList.toggle('big',c.checked);saveSoon()};bar.append(l);document.body.classList.toggle('big',!!SET.big)}
 // simple console for newcomers and children: only the Great keyboard, Great and Pedal stops and the pedalboard (opt-in; Settings, start screen or a class link with &s)
 {const l=E('label','ct'),c=E('input');c.type='checkbox';c.id='simplec';c.checked=!!SET.simple;l.append(c,' simple console (one keyboard)');l.title='only the Great keyboard, its stops and the pedals, without pistons and other console controls';c.onchange=()=>setSimple(c.checked);bar.append(l);document.body.classList.toggle('simple',!!SET.simple)}
-function setSimple(on){SET.simple=!!on;document.body.classList.toggle('simple',!!on);const c=$('simplec');if(c)c.checked=!!on;if(on&&READY)setAct(DV.G);saveSoon()}
+function setSimple(on,visit){if(!visit){SET.simple=!!on;saveSoon()}SIMPLE=!!on;document.body.classList.toggle('simple',!!on);const c=$('simplec');if(c)c.checked=!!on;if(on&&READY)setAct(DV.G)} // visit: from a class link, this page load only (a teacher testing a link is not left in simple mode)
+var SIMPLE=!!SET.simple;
 $('setsb').onclick=()=>{bar.hidden=!bar.hidden;$('setsb').setAttribute('aria-expanded',!bar.hidden);if(!bar.hidden){const f=bar.querySelector('input,select,button');f&&f.focus({preventScroll:true})}};
 // ---------- stop jambs (left: Pedal, Choir, Echo · right: Great, Swell, Solo (most-used divisions on top)), drawknobs and coupler tablets
 const fam=s=>s.perc?'pc':'RBUOKCVNX'.includes(s.t)?'rd':'QEA'.includes(s.t)?'st':'FSHTJYZ'.includes(s.t)?'fl':'pr';
@@ -877,7 +878,7 @@ if(LATCH){const x=KS.get(D.i+':'+n);x&&x.h.has('L')?release(D,n,'L',1):press(D,n
 const held=e=>{const x=KS.get(D.i+':'+n);return !!(x&&x.h&&x.h.has('p'+e.pointerId))};
 d.onpointerenter=e=>{if(!LATCH&&e.buttons&1&&!held(e))press(D,n,'p'+e.pointerId)};d.onpointerup=d.onpointerleave=d.onpointercancel=e=>release(D,n,'p'+e.pointerId);host.append(d);D.keys[n]=d}
 host.oncontextmenu=e=>e.preventDefault()}
-function setAct(D){if(SET.simple&&D.id!='G')D=DV.G;ACT=D;DIV.forEach(X=>X.mw&&X.mw.classList.toggle('act',X===D));$('actd').textContent=D.name;legend()}
+function setAct(D){if(SIMPLE&&D.id!='G')D=DV.G;ACT=D;DIV.forEach(X=>X.mw&&X.mw.classList.toggle('act',X===D));$('actd').textContent=D.name;legend()}
 const ROM=['','I','II','III','IV','V'],tp=(host,t,f,title,cls)=>btn(host,t,f,title,'pist'+(cls?' '+cls:''));
 for(const D of [...DIV].reverse().filter(d=>d.id!='P')){const w=E('div','man'),row=E('div','mrow'),ch=E('div','cheek',`<b>${ROM[D.i]}</b><span>${D.name}${D.box?'<br><i>enclosed</i>':''}</span>`),
 wrap=E('div','kbw'),rail=E('div','rail'),k=E('div','kb'),ch2=E('div','cheek r'),th=E('div','thumb'),tl=E('div','tl'),tr=E('div','tr');
@@ -1024,8 +1025,8 @@ btn(q,'▶ Famous stops',()=>tour(FAM),'hear each stop from a famous organ on it
   btn(q,'★ Play',()=>hyStart('play'),'play in time: every note is scored Perfect, Good or Miss and you earn up to 3 stars').id='hyp';hs.value=hyToday();hs.title='☀ marks the hymn of the day';hyLabels();
   // class links (teach a hymn without accounts): #h=slug or #h=slug1,slug2 limits the list to those tunes and opens the first one
   {const m=/^#h=([\w,.'-]+)(&s)?$/.exec(location.hash),key=t=>t.src.split(/[\/#]/).pop();if(m){const want=m[1].split(',');const keep=want.map(w=>HYMNS.findIndex(t=>key(t)==w)).filter((i,j,a)=>i>=0&&a.indexOf(i)==j); // in the order of the link
-   if(m[2])setSimple(true);if(keep.length){[...hs.options].forEach(o=>{if(!keep.includes(+o.value))o.remove()});keep.forEach(i=>{const o=[...hs.options].find(o=>+o.value==i);o&&hs.append(o)});hs.value=keep[0];setTimeout(()=>msg(keep.length>1?TT('class list from your teacher: {n} hymns. Press Learn to start',{n:keep.length}):TT('class list from your teacher: 1 hymn. Press Learn to start')),0)}}
-   btn(q,'Class link',async()=>{const u=location.origin+location.pathname+'#h='+key(HYMNS[hs.value])+(SET.simple?'&s':'');try{await navigator.clipboard.writeText(u);msg(TT('link to this hymn copied: students open it straight into the trainer'))}catch(e){prompt('Copy this link:',u)}},'copy a link that opens this hymn in the trainer, for students or a choir; add more tunes by joining their names with commas after #h=');
+   if(m[2])setSimple(true,1);if(keep.length){[...hs.options].forEach(o=>{if(!keep.includes(+o.value))o.remove()});keep.forEach(i=>{const o=[...hs.options].find(o=>+o.value==i);o&&hs.append(o)});hs.value=keep[0];setTimeout(()=>msg(keep.length>1?TT('class list from your teacher: {n} hymns. Press Learn to start',{n:keep.length}):TT('class list from your teacher: 1 hymn. Press Learn to start')),0)}}
+   btn(q,'Class link',async()=>{const u=location.origin+location.pathname+'#h='+key(HYMNS[hs.value])+(SIMPLE?'&s':'');try{await navigator.clipboard.writeText(u);msg(TT('link to this hymn copied: students open it straight into the trainer'))}catch(e){prompt('Copy this link:',u)}},'copy a link that opens this hymn in the trainer, for students or a choir; add more tunes by joining their names with commas after #h=');
    {const ch=hyChal();if(ch)btn(q,'🏆 Challenge',hyChalGo,`${ch.m} challenge: play ${ch.h} ${ch.goal}`).id='chb'}}}}
 btn(q,'Latch',e=>{LATCH^=1;tog(e.currentTarget,LATCH);if(!LATCH)relWhere(h=>h=='L')},'click or tap keys to toggle them on and off, so chords of any size can be built with a mouse or one finger').id='latb';
 btn(q,'Panic',()=>halt(),'silence everything (Esc)','danger');
