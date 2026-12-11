@@ -585,6 +585,7 @@ function i18n(lang){const D=I18N[lang]||{};I18L=lang||'en';I18D=D;document.docum
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest(I18X))continue;
   if(!I18O.has(n)||n.__t!==n.nodeValue&&n.nodeValue!==I18O.get(n))I18O.set(n,n.nodeValue);const o=I18O.get(n),k=o.trim();if(!k)continue;n.__t=D[k]?o.replace(k,D[k]):o;n.nodeValue=n.__t}
+ for(const e of document.querySelectorAll('[placeholder]')){const o=e.dataset.ph??e.placeholder;e.dataset.ph=o;e.placeholder=D[o]||o}
  for(const o of document.querySelectorAll('option')){const e=o.dataset.en??o.textContent;if(!(e in I18N.de))continue;o.dataset.en=e;o.textContent=D[e]||e}
  // text the page sets later (a button that turns into "Stop" and back) is translated as it appears, so it never reverts to English
  if(!I18M&&I18L!='en'){I18M=new MutationObserver(ms=>{if(I18L=='en')return;for(const m of ms){if(m.type=='characterData')tr1(m.target);
@@ -665,6 +666,15 @@ ja:`<h4>演奏</h4><ul><li>鍵盤をクリックまたはタッチします。�
 <h4>音</h4><ul><li>音はすべてブラウザー内で合成され、本物のパイプのふるまいをモデルにしています。パイプごとに調律と発音が異なり、風が揺らぎ、フルートが息づきます。名前の挙がったオルガンの録音ではありません。16′や32′のストップにはヘッドホンか良いスピーカーをお使いください。</li>
 <li>iPhoneやiPadで音が出ない場合は、鍵盤を一度タップしてください（古いiOSではマナースイッチもオフに）。</li></ul>`};
 for(const[l,t]of [['de','So wird gespielt'],['nl','Zo speel je'],['fr','Comment jouer'],['es','Cómo tocar'],['ja','演奏のしかた']])I18T[l]['How to play']=t;
+// short console readouts, the stop search and the live counter (status line)
+{const add={de:{'Print registration card':'Registrierkarte drucken','off':'aus','Manual':'Manual','Oct':'Okt','Transp':'Transp.','Source code on GitHub':'Quellcode auf GitHub','find a stop…':'Register suchen…'},
+ nl:{'Print registration card':'Registratiekaart afdrukken','off':'uit','Manual':'Manuaal','Oct':'Oct','Transp':'Transp.','Source code on GitHub':'Broncode op GitHub','find a stop…':'register zoeken…'},
+ fr:{'Print registration card':'Imprimer la fiche de registration','off':'non','Manual':'Clavier','Oct':'Oct','Transp':'Transp.','Source code on GitHub':'Code source sur GitHub','find a stop…':'chercher un jeu…'},
+ es:{'Print registration card':'Imprimir ficha de registración','off':'no','Manual':'Teclado','Oct':'Oct','Transp':'Transp.','Source code on GitHub':'Código fuente en GitHub','find a stop…':'buscar un registro…'},
+ ja:{'Print registration card':'レジストレーションカードを印刷','off':'オフ','Manual':'手鍵盤','Oct':'Oct','Transp':'移調','Source code on GitHub':'GitHubのソースコード','find a stop…':'ストップを検索…'}};
+ const cnt={de:['{k} Tasten · {p} Pfeifen · {v} Stimmen · {s} Register',' · Audio ausgelastet: Ensemble ausgedünnt'],nl:['{k} toetsen · {p} pijpen · {v} stemmen · {s} registers',' · audio druk: ensemble uitgedund'],
+ fr:['{k} touches · {p} tuyaux · {v} voix · {s} jeux',' · audio saturé : ensemble allégé'],es:['{k} teclas · {p} tubos · {v} voces · {s} registros',' · audio saturado: conjunto aligerado'],ja:['鍵盤{k} · パイプ{p} · ボイス{v} · ストップ{s}',' · 処理が重いため音を間引き中']};
+ for(const l in add){Object.assign(I18N[l],add[l]);I18T[l]['{k} keys · {p} pipes · {v} voices · {s} stops']=cnt[l][0];I18T[l][' · audio busy: thinning ensemble']=cnt[l][1]}}
 // ---------- shop: fill these in to monetise. Empty values hide the buttons, and with no `buy` link every Pro feature stays unlocked.
 const SHOP={
 // Stripe Payment Links, made by dev/stripe_setup.py (LIVE links, from stripe_links.live.json). Stripe Managed Payments is merchant of record.
@@ -1098,7 +1108,7 @@ onkeyup=e=>{if(e.code=='Space'){if(kfocus(e.target))return;e.preventDefault();se
 // focus lost (tab switch, alt-tab, dialog): keyup/pointerup never arrive, so let go of everything physically held
 const allUp=()=>{for(const c in KD)delete KD[c];relWhere(h=>h[0]=='k'||h[0]=='p');setSus(0)};
 addEventListener('blur',allUp);document.addEventListener('visibilitychange',()=>{if(document.hidden)allUp();else{wake();if(A&&A.state!='running')A.resume().catch(()=>{})}});
-setInterval(()=>{$('st').textContent=`${KS.size} keys · ${P.size} pipes · ${nosc} voices · ${$('st').dataset.n||0} stops${LOAD<.97&&nosc>60?' · audio busy: thinning ensemble':''}`},400);
+setInterval(()=>{$('st').textContent=TT('{k} keys · {p} pipes · {v} voices · {s} stops',{k:KS.size,p:P.size,v:nosc,s:$('st').dataset.n||0})+(LOAD<.97&&nosc>60?TT(' · audio busy: thinning ensemble'):'')},400);
 READY=1;licenceFromUrl();licenceRecheck();setAct(DV.G);{const hr=decReg(location.hash);setReg(hr||(okReg(SET.reg)?SET.reg:(preset(PRE['Diapason chorus']),getReg())));hr&&msg('registration loaded from a shared link')}legend();i18n(SET.lang||langAuto());
 
 // offline/installable: register the service worker on http(s) only (not file:// or ?reset dev runs)
