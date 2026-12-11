@@ -585,7 +585,7 @@ function i18n(lang){const D=I18N[lang]||{};I18L=lang||'en';I18D=D;document.docum
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest(I18X))continue;
   if(!I18O.has(n)||n.__t!==n.nodeValue&&n.nodeValue!==I18O.get(n))I18O.set(n,n.nodeValue);const o=I18O.get(n),k=o.trim();if(!k)continue;n.__t=D[k]?o.replace(k,D[k]):o;n.nodeValue=n.__t}
- for(const a of document.querySelectorAll('a[href="guide.html"],a[href="teach.html"],a[data-en-href]')){const e=a.dataset.enHref??a.getAttribute('href');a.dataset.enHref=e;a.setAttribute('href',['de','fr'].includes(I18L)?e.replace('.html','.'+I18L+'.html'):e)} // guide and teachers' pages exist in German and French
+ for(const a of document.querySelectorAll('a[href="guide.html"],a[href="teach.html"],a[data-en-href]')){const e=a.dataset.enHref??a.getAttribute('href');a.dataset.enHref=e;a.setAttribute('href',['de','fr','es'].includes(I18L)?e.replace('.html','.'+I18L+'.html'):e)} // guide and teachers' pages exist in German, French and Spanish
  for(const e of document.querySelectorAll('[placeholder]')){const o=e.dataset.ph??e.placeholder;e.dataset.ph=o;e.placeholder=D[o]||o}
  for(const o of document.querySelectorAll('option')){const e=o.dataset.en??o.textContent;if(!(e in I18N.de))continue;o.dataset.en=e;o.textContent=D[e]||e}
  // text the page sets later (a button that turns into "Stop" and back) is translated as it appears, so it never reverts to English
@@ -678,7 +678,7 @@ for(const[l,t]of [['de','So wird gespielt'],['nl','Zo speel je'],['fr','Comment 
  for(const l in add){Object.assign(I18N[l],add[l]);I18T[l]['{k} keys · {p} pipes · {v} voices · {s} stops']=cnt[l][0];I18T[l][' · audio busy: thinning ensemble']=cnt[l][1]}}
 for(const[l,h,lo]of [['de','{t}: nicht diese Taste. Höher, also nach rechts: zur leuchtenden Taste','{t}: nicht diese Taste. Tiefer, also nach links: zur leuchtenden Taste'],['nl','{t}: niet deze toets. Hoger, naar rechts: de verlichte toets','{t}: niet deze toets. Lager, naar links: de verlichte toets'],
  ['fr','{t} : pas cette touche. Plus haut, vers la droite : la touche allumée','{t} : pas cette touche. Plus bas, vers la gauche : la touche allumée'],['es','{t}: esa tecla no. Más aguda, hacia la derecha: la tecla iluminada','{t}: esa tecla no. Más grave, hacia la izquierda: la tecla iluminada'],
- ['ja','{t}：その鍵ではありません。もっと高く、右へ：光っている鍵','{t}：その鍵ではありません。もっと低く、左へ：光っている鍵']]){I18T[l]['{t}: not that key. Go higher, to the right: the lit key']=h;I18T[l]['{t}: not that key. Go lower, to the left: the lit key']=lo}
+ ['ja','{t}：その鍵ではありません。もっと高い音、右へ：光っている鍵','{t}：その鍵ではありません。もっと低い音、左へ：光っている鍵']]){I18T[l]['{t}: not that key. Go higher, to the right: the lit key']=h;I18T[l]['{t}: not that key. Go lower, to the left: the lit key']=lo}
 // ---------- shop: fill these in to monetise. Empty values hide the buttons, and with no `buy` link every Pro feature stays unlocked.
 const SHOP={
 // Stripe Payment Links, made by dev/stripe_setup.py (LIVE links, from stripe_links.live.json). Stripe Managed Payments is merchant of record.
