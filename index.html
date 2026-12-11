@@ -34,7 +34,7 @@ background:radial-gradient(circle at 38% 32%,#fffdf4,#eee3c8 55%,#bba984);border
 .k.fl{color:#163f73}.k.st{color:#1e5124}.k.rd{color:#a3121a}.k.pc{color:#0a5f5a}
 .k.on{transform:translateY(-3px) scale(1.07);box-shadow:0 0 0 3px var(--gold),0 6px 0 #0a0603,0 8px 14px #000c;background:radial-gradient(circle at 38% 32%,#fff,#fff2cf 55%,#d8bf86)}
 .k.cr{box-shadow:0 0 0 3px #8a7cff,0 2px 0 #0a0603}.k.hit{outline:3px dashed #6cf;outline-offset:2px}.k:hover{filter:brightness(1.06)}
-body.small .k{width:46px;height:46px}body.small .k b{font-size:6.6px}body.small .k.lg b,body.small .k.xl b{font-size:5.6px}body.small .kg{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+body.small .k{width:46px;height:46px}body.small .k b{font-size:6.6px}body.small .k.lg b,body.small .k.xl b{font-size:5.6px}body.small .kg{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}body.big .k{width:84px;height:84px;padding:6px}body.big .k b{font-size:12.6px}body.big .k.lg b{font-size:10.6px}body.big .k.xl b{font-size:9.4px}body.big .k small{font-size:13px}body.big .kg{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
 .tabs{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;justify-content:center}
 .tab{background:linear-gradient(#f6eed8,#d9cba6);color:#222;border:1px solid #1c1108;border-radius:3px;font:600 9px Georgia,serif;padding:3px 5px;margin:0;min-width:60px;box-shadow:0 2px 0 #0a0603}
 .tab.on{background:linear-gradient(#ffe7a6,#e0b357);box-shadow:0 0 0 2px var(--gold);transform:translateY(1px)}.tab.cr{box-shadow:0 0 0 2px #8a7cff}
@@ -696,6 +696,10 @@ function trAttr(s){if(I18L=='en')return s;const T=I18AT[I18L];if(!T)return s;con
  for(const[re,k,names]of I18AP){const m=s.match(re);if(m){let t=T[I18AK.indexOf(k)];[...names].forEach((p,j)=>t=t.split('{'+p+'}').join(m[j+1]));return t}}return s}
 function i18nAttrs(){for(const e of document.querySelectorAll('[title],[aria-label]'))for(const a of ['title','aria-label']){if(!e.hasAttribute(a))continue;const k='en'+a.replace('-','');
  const o=e.dataset[k]??e.getAttribute(a);if(!(k in e.dataset)){const t0=trAttr(o);if(t0===o&&I18L!='en')continue;e.dataset[k]=o}e.setAttribute(a,trAttr(o))}}
+for(const[l,t,tt]of [['de','große Registerknöpfe (Beamer)','größere Knöpfe und Registernamen, lesbar am Beamer oder großen Bildschirm'],['nl','grote registerknoppen (digibord)','grotere knoppen en registernamen, leesbaar op een digibord of groot scherm'],
+ ['fr','grands boutons de jeux (vidéoprojecteur)','boutons et noms de jeux plus grands, lisibles au vidéoprojecteur ou sur un grand écran'],['es','tiradores grandes (proyector)','tiradores y nombres de registros más grandes, legibles en un proyector o una pantalla grande'],
+ ['ja','大きいストップノブ（プロジェクター用）','ノブとストップ名を大きくして、プロジェクターや大画面でも読みやすくします']]){I18N[l]['large stop knobs (projector)']=t;I18AT[l].splice(I18AK.length-11,0,tt)}
+I18AK.splice(I18AK.length-11,0,'bigger knobs and stop names, readable on a projector or a large screen'); // after the translations, at the same index
 // ---------- shop: fill these in to monetise. Empty values hide the buttons, and with no `buy` link every Pro feature stays unlocked.
 const SHOP={
 // Stripe Payment Links, made by dev/stripe_setup.py (LIVE links, from stripe_links.live.json). Stripe Managed Payments is merchant of record.
@@ -830,7 +834,7 @@ btn(bar,'Reset pistons',e=>{const b=e.currentTarget;if(b.dataset.c){PS={};store(
 b.dataset.c=1;b.textContent='Click again to erase all pistons';setTimeout(()=>{b.textContent='Reset pistons';delete b.dataset.c},4000)},'erase every piston you have set, on all memory levels');
 {const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=SET.letters!=null?!!SET.letters:matchMedia('(pointer:fine)').matches;l.append(c,' computer-key letters on keys');
 c.onchange=()=>{SET.letters=c.checked;saveSoon();legend()};bar.append(l);SET.letters=c.checked}
-{const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=!!SET.small;l.append(c,' small stop knobs');c.onchange=()=>{SET.small=c.checked;document.body.classList.toggle('small',c.checked);saveSoon()};bar.append(l);document.body.classList.toggle('small',!!SET.small)}
+{const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=!!SET.small;l.append(c,' small stop knobs');c.onchange=()=>{SET.small=c.checked;document.body.classList.toggle('small',c.checked);saveSoon()};bar.append(l);document.body.classList.toggle('small',!!SET.small)}{const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=!!SET.big;l.append(c,' large stop knobs (projector)');l.title='bigger knobs and stop names, readable on a projector or a large screen';c.onchange=()=>{SET.big=c.checked;document.body.classList.toggle('big',c.checked);saveSoon()};bar.append(l);document.body.classList.toggle('big',!!SET.big)}
 $('setsb').onclick=()=>{bar.hidden=!bar.hidden;$('setsb').setAttribute('aria-expanded',!bar.hidden)};
 // ---------- stop jambs (left: Pedal, Choir, Echo · right: Great, Swell, Solo (most-used divisions on top)), drawknobs and coupler tablets
 const fam=s=>s.perc?'pc':'RBUOKCVNX'.includes(s.t)?'rd':'QEA'.includes(s.t)?'st':'FSHTJYZ'.includes(s.t)?'fl':'pr';
