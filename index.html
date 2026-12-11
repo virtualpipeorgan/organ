@@ -19,8 +19,8 @@ header a.sup{color:#f3d38a;text-decoration:none;border:1px solid #8a6a2a;border-
 #recb.rec{background:#8a1c1c;border-color:#f66;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.7}}
 #prob{border-color:var(--gold);color:#f3d38a}
 #bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 12px;background:#17100a;border-bottom:1px solid #3a2414}
-.ct{display:flex;align-items:center;gap:5px;font-size:12px;color:#bbb}.ct input[type=range]{width:100px}.ct span{color:var(--gold);min-width:34px}
-select{background:#222;color:#eee;border:1px solid #555;border-radius:4px;padding:3px;max-width:290px}
+.ct{display:flex;align-items:center;gap:5px;font-size:12px;color:#bbb;max-width:100%;min-width:0}.ct select{min-width:0;flex:0 1 auto}.ct input[type=range]{width:100px}.ct span{color:var(--gold);min-width:34px}
+select{background:#222;color:#eee;border:1px solid #555;border-radius:4px;padding:3px;max-width:min(290px,100%);text-overflow:ellipsis}
 /* console: stop jambs flank the manuals, as seen from the organ bench */
 #console{display:grid;grid-template-columns:clamp(250px,21vw,400px) minmax(540px,1fr) clamp(250px,21vw,400px);gap:10px;padding:10px;align-items:start;
 background:linear-gradient(#24150a,#1a0f07);max-width:1900px;margin:0 auto}
@@ -91,7 +91,7 @@ dialog input{background:#111;color:#eee;border:1px solid #555;border-radius:4px;
 @media(min-width:1181px){.jamb{max-height:calc(100vh - 66px);overflow-y:auto;scrollbar-width:thin}#center{max-height:calc(100vh - 66px);overflow-y:auto;scrollbar-width:none}}
 @media(min-width:1181px){.kb,.rail,#pmw .rail{min-width:600px}}
 @media(min-width:1181px) and (max-height:900px){.kb{height:52px}.kb.pdl{height:72px;margin-bottom:-12px}.shoe input{height:44px}.shoe{padding:2px 4px}#desk{padding:3px 8px}#hint,#st{display:none}.man{margin-bottom:2px;padding:2px}.pist{height:17px;width:21px}.thumb{padding-top:1px}.rail{height:5px}.toe{min-width:22px;height:22px}#pedals{margin-top:2px;padding:2px 0}#lcd{font-size:11px}}
-@media(pointer:coarse){.rail{height:26px;background:repeating-linear-gradient(90deg,#1a0f07 0 10px,#2e1a0c 10px 20px)}.rail::after{content:'⇆ drag here to scroll';display:block;text-align:center;font-size:10px;line-height:26px;color:#a98}}
+@media(pointer:coarse){.rail{height:26px;background:repeating-linear-gradient(90deg,#1a0f07 0 10px,#2e1a0c 10px 20px)}.rail::after{content:'⇆ drag here to scroll';display:inline-block;position:sticky;left:8px;padding-left:8px;font-size:10px;line-height:26px;color:#a98}}
 @media(max-width:1180px){#console{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "l r"}#jamL{grid-area:l}#jamR{grid-area:r}#center{grid-area:c;position:static}}
 @media(max-width:700px){#console{grid-template-columns:1fr;grid-template-areas:"c" "l" "r";padding:4px}.thumb{padding:2px 4px}#knee{grid-template-columns:1fr}.toes.r{justify-content:flex-start}#shoes{flex-wrap:wrap}
 .mrow{grid-template-columns:22px 1fr 0}.cheek span{display:none}header h1{font-size:15px}.ct input[type=range]{width:80px}}
@@ -836,7 +836,7 @@ function hyNext(){const s=HY;while(s.i<s.notes.length&&s.notes[s.i].p<0)s.i++; /
  msg(`${s.t.t}: Learn, note ${s.i+1} of ${s.notes.length}${s.streak>2?` · streak ${s.streak}`:''}`)}
 function hyDone(){const s=HY,n=s.notes.filter(o=>o.p>=0).length;let acc;
  if(s.mode=='learn')acc=n/(n+s.wrong);else acc=(s.hit+.7*s.good)/n;const st=hyStars(acc),k=$('hysel').value,old=hyBest[s.t.src];
- const rec=!old||st>old.s||(st==old.s&&acc>old.a);if(rec&&s.mode=='play'){hyBest[s.t.src]={s:st,a:+acc.toFixed(3)};ls.set(HYK,JSON.stringify(hyBest));hyLabels()}
+ const rec=st>0&&(!old||st>old.s||(st==old.s&&acc>old.a));if(rec&&s.mode=='play'){hyBest[s.t.src]={s:st,a:+acc.toFixed(3)};ls.set(HYK,JSON.stringify(hyBest));hyLabels()}
  const t=s.t,mode=s.mode,best=Math.max(s.best,s.streak);hyStop(1);
  const d=E('div');d.innerHTML=`<p class=stars aria-label="${st} of 3 stars">${starTxt(st)}</p><p><b>${Math.round(acc*100)}%</b> accuracy`+
   (mode=='play'?` · ${s.hit} perfect, ${s.good} good, ${s.miss} missed · best streak ${best}`:` · ${s.wrong} wrong key${s.wrong==1?'':'s'}`)+`</p>`+
