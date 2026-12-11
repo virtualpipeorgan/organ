@@ -702,6 +702,7 @@ for(const[l,t,tt]of [['de','große Registerknöpfe (Beamer)','größere Knöpfe 
 I18AK.splice(I18AK.length-11,0,'bigger knobs and stop names, readable on a projector or a large screen'); // after the translations, at the same index
 for(const[l,d,r]of [['de','gezogen: {s}','abgestoßen: {s}'],['nl','ingeschakeld: {s}','afgezet: {s}'],['fr','tiré : {s}','repoussé : {s}'],['es','activado: {s}','retirado: {s}'],['ja','オン：{s}','オフ：{s}']]){I18T[l]['drawn: {s}']=d;I18T[l]['retired: {s}']=r}
 for(const[l,t]of [['de','Orgelspieltisch'],['nl','speeltafel van het orgel'],['fr','console de l’orgue'],['es','consola del órgano'],['ja','オルガンの演奏台']])I18AT[l].splice(I18AK.length-11,0,t);I18AK.splice(I18AK.length-11,0,'organ console');
+for(const[l,t]of [['de',' · tippe auf die leuchtende Taste'],['nl',' · tik op de oplichtende toets'],['fr',' · touchez la touche allumée'],['es',' · toca la tecla iluminada'],['ja','・光っている鍵をタップ']])I18T[l][' · tap the glowing key']=t;
 // ---------- shop: fill these in to monetise. Empty values hide the buttons, and with no `buy` link every Pro feature stays unlocked.
 const SHOP={
 // Stripe Payment Links, made by dev/stripe_setup.py (LIVE links, from stripe_links.live.json). Stripe Managed Payments is merchant of record.
@@ -947,7 +948,7 @@ async function hyListen(s){const h='hy'+s.id;for(const o of s.notes){if(s.id!==h
  if(s.id===hyRun){hyStop(1);msg(TT('{t}: now try Learn, then Play',{t:s.t.t}))}}
 function hyNext(){const s=HY;while(s.i<s.notes.length&&s.notes[s.i].p<0)s.i++; // rests need no key
  if(s.i>=s.notes.length)return hyDone();const o=s.notes[s.i];hyMark(o.p,1);follow(DV.G,o.p);
- msg(TT('{t}: Learn, note {i} of {n}',{t:s.t.t,i:s.i+1,n:s.notes.length})+(s.streak>2?TT(' · streak {s}',{s:s.streak}):''))}
+ msg(TT('{t}: Learn, note {i} of {n}',{t:s.t.t,i:s.i+1,n:s.notes.length})+(s.streak>2?TT(' · streak {s}',{s:s.streak}):'')+(s.first==null&&(s.first=1)?TT(' · tap the glowing key'):''))}
 function hyDone(){const s=HY,n=s.notes.filter(o=>o.p>=0).length;let acc;
  if(s.mode=='learn')acc=n/(n+s.wrong);else acc=(s.hit+.7*s.good)/(n+s.wrong);const st=hyStars(acc),k=$('hysel').value,old=hyBest[s.t.src];
  const rec=st>0&&(!old||st>old.s||(st==old.s&&acc>old.a));if(rec&&s.mode=='play'){hyBest[s.t.src]={s:st,a:+acc.toFixed(3)};ls.set(HYK,JSON.stringify(hyBest));hyLabels()}
