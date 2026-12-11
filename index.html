@@ -96,6 +96,9 @@ dialog input{background:#111;color:#eee;border:1px solid #555;border-radius:4px;
 @media(max-width:700px){#console{grid-template-columns:1fr;grid-template-areas:"c" "l" "r";padding:4px}.thumb{padding:2px 4px}#knee{grid-template-columns:1fr}.toes.r{justify-content:flex-start}#shoes{flex-wrap:wrap}
 .mrow{grid-template-columns:22px 1fr 0}.cheek span{display:none}header h1{font-size:15px}.ct input[type=range]{width:80px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#gos{background:none;border:0;color:inherit;text-decoration:underline;font-size:14px;margin-top:8px;cursor:pointer;padding:8px}
+body.simple #lcd,body.simple .thumb,body.simple #knee,body.simple #mans .man:not([data-d=G]),body.simple .jamb .div:not([data-d=G]):not([data-d=P]),body.simple .jamb .tabs,body.simple #latb,body.simple #reglib,body.simple #expb,body.simple #impb{display:none}
+body.simple #hint,body.simple #st{display:none}@media(max-width:700px){body.simple #console{grid-template-areas:"c" "r" "l"}}
 html:lang(ja) body{word-break:auto-phrase;line-break:strict}</style>
 </head><body>
 <header><h1>Virtual Pipe Organ</h1><nav>
@@ -128,7 +131,7 @@ html:lang(ja) body{word-break:auto-phrase;line-break:strict}</style>
 <p><b>Learning hymns.</b> Pick a hymn on the music desk. <i>Listen</i> plays it on the Great, <i>Learn</i> drops each note onto its key and waits for you, and <i>Play</i> keeps time and scores every note with stars, like a piano-learning game. The tunes are public-domain melodies taken from <a href="https://hymnary.org/">Hymnary.org</a>.</p>
 </div><p><a href="guide.html">How the organ works</a> · <a href="teach.html">Teachers' pack</a> · <a href="https://github.com/virtualpipeorgan/organ">Source code on GitHub</a> · <a href=# id=privl>Privacy</a> · <a href=# id=terml>Terms</a></p></footer>
 <div id=start role=dialog aria-modal=true aria-labelledby=startt><div><h2 id=startt>Virtual Pipe Organ</h2><p id=startm>Browsers only start sound after a click or tap. Headphones or good speakers bring out the 16′ and 32′ pedal stops.</p>
-<button id=go type=button>Start the organ</button><p style="font-size:12px">On iPhone or iPad, turn off the silent switch.</p><p id=startl><a href="guide.html">How the organ works</a> · <a href="teach.html">Teachers' pack</a></p></div></div>
+<button id=go type=button>Start the organ</button><br><button id=gos type=button>Simple start: one keyboard</button><p style="font-size:12px">On iPhone or iPad, turn off the silent switch.</p><p id=startl><a href="guide.html">How the organ works</a> · <a href="teach.html">Teachers' pack</a></p></div></div>
 <dialog id=dlg><button id=dlgx type=button aria-label=close>✕</button><h3 id=dlgt></h3><div id=dlgb></div></dialog>
 <noscript><p style="padding:20px">This organ needs JavaScript and Web Audio.</p></noscript>
 <script>
@@ -700,6 +703,12 @@ for(const[l,t,tt]of [['de','große Registerknöpfe (Beamer)','größere Knöpfe 
  ['fr','grands boutons de jeux (vidéoprojecteur)','boutons et noms de jeux plus grands, lisibles au vidéoprojecteur ou sur un grand écran'],['es','tiradores grandes (proyector)','tiradores y nombres de registros más grandes, legibles en un proyector o una pantalla grande'],
  ['ja','大きいストップノブ（プロジェクター用）','ノブとストップ名を大きくして、プロジェクターや大画面でも読みやすくします']]){I18N[l]['large stop knobs (projector)']=t;I18AT[l].splice(I18AK.length-11,0,tt)}
 I18AK.splice(I18AK.length-11,0,'bigger knobs and stop names, readable on a projector or a large screen'); // after the translations, at the same index
+for(const[l,t,st,tt]of [['de','einfacher Spieltisch (ein Manual)','Einfacher Start: ein Manual','nur das Manual Great, seine Register und das Pedal, ohne Setzer und weitere Spieltischelemente'],
+ ['nl','eenvoudige speeltafel (één klavier)','Eenvoudig beginnen: één klavier','alleen het klavier Great, zijn registers en het pedaal, zonder combinaties en andere speeltafelknoppen'],
+ ['fr','console simple (un clavier)','Démarrage simple : un clavier','seulement le clavier Great, ses jeux et le pédalier, sans combinaisons ni autres commandes'],
+ ['es','consola sencilla (un teclado)','Inicio sencillo: un teclado','solo el teclado Great, sus registros y el pedal, sin combinaciones ni otros controles'],
+ ['ja','かんたん演奏台（鍵盤1段）','かんたんスタート：鍵盤1段','Greatの鍵盤とそのストップ、ペダルだけを表示し、ピストンなどの操作部を隠します']]){I18N[l]['simple console (one keyboard)']=t;I18N[l]['Simple start: one keyboard']=st;I18AT[l].splice(I18AK.length-11,0,tt)}
+I18AK.splice(I18AK.length-11,0,'only the Great keyboard, its stops and the pedals, without pistons and other console controls');
 for(const[l,d,r]of [['de','gezogen: {s}','abgestoßen: {s}'],['nl','ingeschakeld: {s}','afgezet: {s}'],['fr','tiré : {s}','repoussé : {s}'],['es','activado: {s}','retirado: {s}'],['ja','オン：{s}','オフ：{s}']]){I18T[l]['drawn: {s}']=d;I18T[l]['retired: {s}']=r}
 for(const[l,t]of [['de','Orgelspieltisch'],['nl','speeltafel van het orgel'],['fr','console de l’orgue'],['es','consola del órgano'],['ja','オルガンの演奏台']])I18AT[l].splice(I18AK.length-11,0,t);I18AK.splice(I18AK.length-11,0,'organ console');
 for(const[l,t]of [['de',' · tippe auf die leuchtende Taste'],['nl',' · tik op de oplichtende toets'],['fr',' · touchez la touche allumée'],['es',' · toca la tecla iluminada'],['ja','・光っている鍵をタップ']])I18T[l][' · tap the glowing key']=t;
@@ -838,6 +847,9 @@ b.dataset.c=1;b.textContent='Click again to erase all pistons';setTimeout(()=>{b
 {const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=SET.letters!=null?!!SET.letters:matchMedia('(pointer:fine)').matches;l.append(c,' computer-key letters on keys');
 c.onchange=()=>{SET.letters=c.checked;saveSoon();legend()};bar.append(l);SET.letters=c.checked}
 {const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=!!SET.small;l.append(c,' small stop knobs');c.onchange=()=>{SET.small=c.checked;document.body.classList.toggle('small',c.checked);saveSoon()};bar.append(l);document.body.classList.toggle('small',!!SET.small)}{const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=!!SET.big;l.append(c,' large stop knobs (projector)');l.title='bigger knobs and stop names, readable on a projector or a large screen';c.onchange=()=>{SET.big=c.checked;document.body.classList.toggle('big',c.checked);saveSoon()};bar.append(l);document.body.classList.toggle('big',!!SET.big)}
+// simple console for newcomers and children: only the Great keyboard, Great and Pedal stops and the pedalboard (opt-in; Settings, start screen or a class link with &s)
+{const l=E('label','ct'),c=E('input');c.type='checkbox';c.id='simplec';c.checked=!!SET.simple;l.append(c,' simple console (one keyboard)');l.title='only the Great keyboard, its stops and the pedals, without pistons and other console controls';c.onchange=()=>setSimple(c.checked);bar.append(l);document.body.classList.toggle('simple',!!SET.simple)}
+function setSimple(on){SET.simple=!!on;document.body.classList.toggle('simple',!!on);const c=$('simplec');if(c)c.checked=!!on;if(on&&READY)setAct(DV.G);saveSoon()}
 $('setsb').onclick=()=>{bar.hidden=!bar.hidden;$('setsb').setAttribute('aria-expanded',!bar.hidden);if(!bar.hidden){const f=bar.querySelector('input,select,button');f&&f.focus({preventScroll:true})}};
 // ---------- stop jambs (left: Pedal, Choir, Echo · right: Great, Swell, Solo (most-used divisions on top)), drawknobs and coupler tablets
 const fam=s=>s.perc?'pc':'RBUOKCVNX'.includes(s.t)?'rd':'QEA'.includes(s.t)?'st':'FSHTJYZ'.includes(s.t)?'fl':'pr';
@@ -851,7 +863,7 @@ D.tb=btn(tb,'Tremulant',()=>{D.trem^=1;trem(D);saveSoon()},D.name+' tremulant','
 D.ob=['Sub 16′','Super 4′','Unison off'].map((t,j)=>btn(tb,`${D.name.slice(0,2)} ${t}`,()=>{const k=['sub','sup','uoff'][j];D[k]^=1;chg()},D.name+' octave coupler: '+t,'tab'));
 if(id=='P'){D.tb.remove();D.ob.forEach(b=>b.remove())}
 for(const k in CPL)if(k.endsWith('>'+D.id)){const f=DV[k[0]];CT[k]=btn(tb,`${f.name} to ${D.name}`,()=>{CP[k]^=1;chg()},f.name+' to '+D.name+' coupler','tab')}
-sec.append(h,kg,tb);$(side).append(sec)}
+sec.dataset.d=id;sec.append(h,kg,tb);$(side).append(sec)}
 const trem0=trem;trem=D=>{trem0(D);tog(D.tb,D.trem)};
 // ---------- manuals (top V Echo … bottom I Choir), each with thumb pistons underneath
 const BL=[1,3,6,8,10];
@@ -865,7 +877,7 @@ if(LATCH){const x=KS.get(D.i+':'+n);x&&x.h.has('L')?release(D,n,'L',1):press(D,n
 const held=e=>{const x=KS.get(D.i+':'+n);return !!(x&&x.h&&x.h.has('p'+e.pointerId))};
 d.onpointerenter=e=>{if(!LATCH&&e.buttons&1&&!held(e))press(D,n,'p'+e.pointerId)};d.onpointerup=d.onpointerleave=d.onpointercancel=e=>release(D,n,'p'+e.pointerId);host.append(d);D.keys[n]=d}
 host.oncontextmenu=e=>e.preventDefault()}
-function setAct(D){ACT=D;DIV.forEach(X=>X.mw&&X.mw.classList.toggle('act',X===D));$('actd').textContent=D.name;legend()}
+function setAct(D){if(SET.simple&&D.id!='G')D=DV.G;ACT=D;DIV.forEach(X=>X.mw&&X.mw.classList.toggle('act',X===D));$('actd').textContent=D.name;legend()}
 const ROM=['','I','II','III','IV','V'],tp=(host,t,f,title,cls)=>btn(host,t,f,title,'pist'+(cls?' '+cls:''));
 for(const D of [...DIV].reverse().filter(d=>d.id!='P')){const w=E('div','man'),row=E('div','mrow'),ch=E('div','cheek',`<b>${ROM[D.i]}</b><span>${D.name}${D.box?'<br><i>enclosed</i>':''}</span>`),
 wrap=E('div','kbw'),rail=E('div','rail'),k=E('div','kb'),ch2=E('div','cheek r'),th=E('div','thumb'),tl=E('div','tl'),tr=E('div','tr');
@@ -876,7 +888,7 @@ if(D.id=='G'){for(let i=0;i<10;i++)tp(tr,i<9?i+1:'T',()=>gen(i),'general piston 
 const sb=tp(tr,'SET',()=>setArm(!SETM),'press SET, then any piston, to store the current registration in this browser','set0');sb.id='setb'}
 if(D.id=='W'){const b=tp(tr,'Sw→Ped',()=>{CP['W>P']^=1;chg()},'Swell to Pedal reversible');b.id='wprev'}
 if(D.id=='C'){tp(tr,'◀',()=>gen(GSEQ>0?GSEQ-1:0),'previous general ([ key)','seq');tp(tr,'▶',()=>gen(Math.min(9,GSEQ+1)),'next general (] key) – step through G1…G10 like a sequencer','seq')}
-th.append(tl,tr);w.append(row,th);D.mw=w;$('mans').append(w);kbd(D,k)}
+th.append(tl,tr);w.append(row,th);w.dataset.d=D.id;D.mw=w;$('mans').append(w);kbd(D,k)}
 // phones: the manuals are wider than the screen. They scroll together, so sliding one (its grip rail or scrollbar) moves all five
 // and keeps the hymn trainer's falling notes over the right keys.
 {const ws=[...document.querySelectorAll('#mans .kbw')];ws.forEach(w=>w.addEventListener('scroll',()=>{if(w._to!=null&&Math.abs(w.scrollLeft-w._to)<1.5)return; // an echo of our own sync: ignore, or it cancels a smooth scroll
@@ -1011,11 +1023,11 @@ btn(q,'▶ Famous stops',()=>tour(FAM),'hear each stop from a famous organ on it
   btn(q,'Learn',()=>hyStart('learn'),'each note falls onto its key and waits for you; click again to stop').id='hyle';
   btn(q,'★ Play',()=>hyStart('play'),'play in time: every note is scored Perfect, Good or Miss and you earn up to 3 stars').id='hyp';hs.value=hyToday();hs.title='☀ marks the hymn of the day';hyLabels();
   // class links (teach a hymn without accounts): #h=slug or #h=slug1,slug2 limits the list to those tunes and opens the first one
-  {const m=/^#h=([\w,.'-]+)$/.exec(location.hash),key=t=>t.src.split(/[\/#]/).pop();if(m){const want=m[1].split(',');const keep=want.map(w=>HYMNS.findIndex(t=>key(t)==w)).filter((i,j,a)=>i>=0&&a.indexOf(i)==j); // in the order of the link
-   if(keep.length){[...hs.options].forEach(o=>{if(!keep.includes(+o.value))o.remove()});keep.forEach(i=>{const o=[...hs.options].find(o=>+o.value==i);o&&hs.append(o)});hs.value=keep[0];setTimeout(()=>msg(keep.length>1?TT('class list from your teacher: {n} hymns. Press Learn to start',{n:keep.length}):TT('class list from your teacher: 1 hymn. Press Learn to start')),0)}}
-   btn(q,'Class link',async()=>{const u=location.origin+location.pathname+'#h='+key(HYMNS[hs.value]);try{await navigator.clipboard.writeText(u);msg(TT('link to this hymn copied: students open it straight into the trainer'))}catch(e){prompt('Copy this link:',u)}},'copy a link that opens this hymn in the trainer, for students or a choir; add more tunes by joining their names with commas after #h=');
+  {const m=/^#h=([\w,.'-]+)(&s)?$/.exec(location.hash),key=t=>t.src.split(/[\/#]/).pop();if(m){const want=m[1].split(',');const keep=want.map(w=>HYMNS.findIndex(t=>key(t)==w)).filter((i,j,a)=>i>=0&&a.indexOf(i)==j); // in the order of the link
+   if(m[2])setSimple(true);if(keep.length){[...hs.options].forEach(o=>{if(!keep.includes(+o.value))o.remove()});keep.forEach(i=>{const o=[...hs.options].find(o=>+o.value==i);o&&hs.append(o)});hs.value=keep[0];setTimeout(()=>msg(keep.length>1?TT('class list from your teacher: {n} hymns. Press Learn to start',{n:keep.length}):TT('class list from your teacher: 1 hymn. Press Learn to start')),0)}}
+   btn(q,'Class link',async()=>{const u=location.origin+location.pathname+'#h='+key(HYMNS[hs.value])+(SET.simple?'&s':'');try{await navigator.clipboard.writeText(u);msg(TT('link to this hymn copied: students open it straight into the trainer'))}catch(e){prompt('Copy this link:',u)}},'copy a link that opens this hymn in the trainer, for students or a choir; add more tunes by joining their names with commas after #h=');
    {const ch=hyChal();if(ch)btn(q,'🏆 Challenge',hyChalGo,`${ch.m} challenge: play ${ch.h} ${ch.goal}`).id='chb'}}}}
-btn(q,'Latch',e=>{LATCH^=1;tog(e.currentTarget,LATCH);if(!LATCH)relWhere(h=>h=='L')},'click or tap keys to toggle them on and off, so chords of any size can be built with a mouse or one finger');
+btn(q,'Latch',e=>{LATCH^=1;tog(e.currentTarget,LATCH);if(!LATCH)relWhere(h=>h=='L')},'click or tap keys to toggle them on and off, so chords of any size can be built with a mouse or one finger').id='latb';
 btn(q,'Panic',()=>halt(),'silence everything (Esc)','danger');
 const f=E('input');f.type='search';f.placeholder='find a stop…';f.setAttribute('aria-label','find a stop');f.oninput=()=>{const t=f.value.trim().toLowerCase();let first;
 for(const s of ALL){const h=!!t&&(s.label+' '+s.desc+' '+s.org+' '+s.d.name).toLowerCase().includes(t);s.el.classList.toggle('hit',h);if(h&&!first)first=s.el}first&&first.scrollIntoView({block:'nearest',behavior:'smooth'})};q.append(f)}
@@ -1111,8 +1123,10 @@ let WL=null;const wake=async()=>{try{if('wakeLock' in navigator&&!document.hidde
 function startInert(on){for(const el of document.body.children)if(el.id!='start'&&el.tagName!='SCRIPT'&&el.tagName!='DIALOG')el.inert=on}
 function hideStart(){const s=$('start');if(s&&!s.hidden){s.hidden=true;startInert(false);if(document.activeElement===$('go')||document.activeElement===document.body)$('console').focus({preventScroll:true});wake();if(SET.midi&&navigator.permissions)navigator.permissions.query({name:'midi'}).then(p=>p.state=='granted'&&midiOn(0)).catch(()=>{})}}
 function fail(m){const s=$('start');s.hidden=false;$('startm').textContent=m;$('go').hidden=true;console.error(m)}
+$('start').addEventListener('keydown',e=>{if(e.key!='Tab')return;const f=[...$('start').querySelectorAll('button:not([hidden]),a[href]')],i=f.indexOf(document.activeElement); // modal: Tab cycles inside the start screen
+ if(e.shiftKey?i<=0:i==f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}});
 if(!$('start').hidden){startInert(true);$('go').focus({preventScroll:true})} // keyboard and screen-reader users land on Start, not 396 tab stops later
-$('go').onclick=()=>{track('start');init();if(A)A.resume().then(hideStart,()=>{});hideStart()};
+$('go').onclick=()=>{track('start');init();if(A)A.resume().then(hideStart,()=>{});hideStart()};$('gos').onclick=()=>{setSimple(true);$('go').onclick()};
 // any gesture also unlocks audio (iOS needs touchend/click, not pointerdown), and 'interrupted' contexts are resumed
 for(const ev of ['pointerup','touchend','keydown','click'])addEventListener(ev,()=>{if(A&&A.state!='running')A.resume().catch(()=>{})},{capture:true,passive:true});
 document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('button,.k'))e.preventDefault()}); // mouse clicks don't steal focus, so Space stays "sustain"
