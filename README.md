@@ -27,11 +27,12 @@ The melodies are public-domain tunes taken from the MusicXML scores on [Hymnary.
 
 ## Guide and teachers' pack
 - [How the organ works](https://virtualpipeorgan.github.io/organ/guide.html): stops, footage, families of tone and hymn registration, each with a ▶ link that opens the organ with those stops.
+- [Organ stops list](https://virtualpipeorgan.github.io/organ/organ-stops.html): every stop name on the console explained in plain words, each with a link to try it.
 - [Teachers' pack](https://virtualpipeorgan.github.io/organ/teach.html): three 30-minute lessons (ages 9+). A link such as `#h=old_hundredth_bourgeois,tallis_canon` limits the hymn list to those tunes for a class.
-- Both pages also exist in German, Dutch, French, Spanish and Japanese (`guide.de.html`, `teach.fr.html`, …).
+- The guide and the teachers' pack also exist in German, Dutch, French, Spanish and Japanese (`guide.de.html`, `teach.fr.html`, …).
 
 ## Privacy
-No accounts, no cookies, no adverts. Visits are counted with Cloudflare Web Analytics. A few actions (start, first note, hymn trainer, challenge, demo, recording, opening Pro, following a payment link) are counted by name only, at most once per visit, as daily totals. Settings, pistons and scores stay in your browser.
+No accounts, no cookies, no adverts. Visits are counted with Cloudflare Web Analytics. A few actions (opening a page, the channel a visit came from, start, first note, hymn trainer, challenge, demo, recording, opening Pro, following a payment link) are counted by name only, at most once per visit, as daily totals. Settings, pistons and scores stay in your browser.
 
 ## Pro and payments (owner)
 - Pro is sold through Stripe Payment Links, with Stripe as merchant of record. The products are Pro at US$12 once, Pro at US$3 a month, and a church licence at US$39.
