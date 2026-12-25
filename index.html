@@ -1069,7 +1069,7 @@ REC.node.port.onmessage=e=>{const[l,r]=e.data,x=new Int16Array(l.length*2);for(l
 if(REC.n>A.sampleRate*1800)recToggle()}; // 30-minute cap (~350 MB)
 REC.tap.connect(REC.node);b.classList.add('rec');REC.t=setInterval(()=>{const s=(Date.now()-REC.t0)/1000|0;b.textContent=`■ Stop ${s/60|0}:${String(s%60).padStart(2,'0')}`},500);msg(TT('recording… press Stop to save a WAV file'))}
 // download a recording, then offer a caption with a link to the exact registration, ready to paste into a post
-function dl(blob,ext,secs){const url=URL.createObjectURL(blob),a=E('a');a.href=url;a.download='organ-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+function dl(blob,ext,secs){if(!blob.size){msg('The recording came out empty, so nothing was saved. Try again, or choose WAV in Settings.');return}const url=URL.createObjectURL(blob),a=E('a');a.href=url;a.download='organ-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
  msg(TT('saved {s} s recording',{s:secs.toFixed(1)}));const n=ALL.filter(s=>s.on).length,link=location.origin+location.pathname+'#r='+encReg(getReg()),cap=`Played on a free pipe organ in the browser (${n} stops drawn). Try this registration: ${link}`;
  const d=E('div');d.innerHTML='<p>Your recording is downloading. For a post, here is a caption with a link that opens the organ with these stops:</p>';const ta=E('textarea');ta.value=cap;ta.rows=4;ta.style.width='100%';ta.readOnly=true;ta.setAttribute('aria-label','caption');d.append(ta);
  btn(d,'Copy caption',async()=>{try{await navigator.clipboard.writeText(cap);msg('caption copied')}catch(e){ta.select()}});if(!SET.nocap)dlg('Recording saved',d)}
@@ -1090,7 +1090,10 @@ function proUI(){const b=$('prob');b.hidden=!SHOP.buy;b.textContent=pro()?'Pro �
 {const m=/[?&]notrack(=0)?(&|$)/.exec(location.search);if(m)try{m[1]?localStorage.removeItem('notrack'):localStorage.setItem('notrack','1')}catch(e){}}
 const NOTRACK=(()=>{try{return navigator.webdriver||localStorage.getItem('notrack')=='1'}catch(e){return !!navigator.webdriver}})();
 let TRK=location.hostname=='virtualpipeorgan.github.io'&&!NOTRACK;const TRKD=new Set();
-function track(n){if(!TRK||!SHOP.licence||TRKD.has(n))return;TRKD.add(n);try{navigator.sendBeacon(SHOP.licence+'/e',n)}catch(e){}}
+// names are sent together: the Pro unlock shares the worker's daily request limit, so a busy day of counting must not use it up
+const TRKQ=[];let TRKT=0;function trackFlush(){clearTimeout(TRKT);TRKT=0;if(TRKQ.length)try{navigator.sendBeacon(SHOP.licence+'/e',TRKQ.splice(0).join())}catch(e){}}
+function track(n){if(!TRK||!SHOP.licence||TRKD.has(n))return;TRKD.add(n);TRKQ.push(n);TRKT=TRKT||setTimeout(trackFlush,1e4)}
+addEventListener('pagehide',trackFlush);document.addEventListener('visibilitychange',()=>{if(document.hidden)trackFlush()});
 // where the visit came from, as one of a fixed list of names (UTM links in promo/POSTS.md); anything else is not counted
 function channel(search,ref){const q=new URLSearchParams(search),s=q.get('utm_source')||'',m=q.get('utm_medium');
  if(['hn','reddit','social','linkedin','producthunt'].includes(s))return s;if(m=='listing'||m=='video')return m;
