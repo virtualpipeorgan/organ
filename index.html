@@ -1094,7 +1094,7 @@ function track(n){if(!TRK||!SHOP.licence||TRKD.has(n))return;TRKD.add(n);try{nav
 // where the visit came from, as one of a fixed list of names (UTM links in promo/POSTS.md); anything else is not counted
 function channel(search,ref){const q=new URLSearchParams(search),s=q.get('utm_source')||'',m=q.get('utm_medium');
  if(['hn','reddit','social','linkedin','producthunt'].includes(s))return s;if(m=='listing'||m=='video')return m;
- let h='';try{h=new URL(ref).hostname}catch(e){}if(s)return '';if(/(^|\.)(alternativeto\.net|contrebombarde\.com)$/.test(h))return 'listing';if(/(^|\.)(youtube|instagram)\.com$/.test(h))return 'video'; // sites that ban or strip utm tags
+ let h='';try{h=new URL(ref).hostname}catch(e){}if(s)return '';if(/(^|\.)(alternativeto\.net|contrebombarde\.com)$/.test(h))return 'listing';if(/(^|\.)(youtube|instagram)\.com$/.test(h))return 'video';if(h=='news.ycombinator.com')return 'hn'; // sites that ban or strip utm tags
  return /(^|\.)(google|bing|duckduckgo|ecosia|yahoo|yandex|baidu)\./.test(h)?'search':''}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.href;
  for(const k of ['buy','site','sub'])if(SHOP[k]&&h==SHOP[k])track('buy_'+k)},true);
