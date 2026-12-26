@@ -97,6 +97,7 @@ dialog input{background:#111;color:#eee;border:1px solid #555;border-radius:4px;
 .mrow{grid-template-columns:22px 1fr 0}.cheek span{display:none}header h1{font-size:15px}.ct input[type=range]{width:80px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #gos{background:none;border:0;color:inherit;text-decoration:underline;font-size:14px;margin-top:8px;cursor:pointer;padding:8px}
+#hym{display:none}@media(pointer:coarse) and (max-width:900px){body:not(.simple) #hym:not([hidden]){display:block;color:var(--gold);font-size:13px;line-height:1.35;min-height:2.7em;padding:0 8px}}@media(pointer:coarse) and (max-height:700px){#hym:not([hidden]){display:block;color:var(--gold);font-size:13px;line-height:1.35;min-height:2.7em;padding:0 8px}}
 body.simple #lcd,body.simple .thumb,body.simple #knee,body.simple #mans .man:not([data-d=G]),body.simple .jamb .div:not([data-d=G]):not([data-d=P]),body.simple .jamb .tabs,body.simple #latb,body.simple #reglib,body.simple #expb,body.simple #impb,body.simple #prob{display:none}
 body.simple #hint,body.simple #st{display:none}@media(max-width:700px){body.simple #console{grid-template-areas:"c" "r" "l"}}@media(pointer:coarse){body.simple #mans .kb{min-width:1260px;height:110px}}
 html:lang(ja) body{word-break:auto-phrase;line-break:strict}</style>
@@ -683,7 +684,7 @@ for(const[l,t]of [['de','So wird gespielt'],['nl','Zo speel je'],['fr','Comment 
 for(const[l,h,lo]of [['de','{t}: nicht diese Taste. Höher, also nach rechts: zur leuchtenden Taste','{t}: nicht diese Taste. Tiefer, also nach links: zur leuchtenden Taste'],['nl','{t}: niet deze toets. Hoger, naar rechts: de verlichte toets','{t}: niet deze toets. Lager, naar links: de verlichte toets'],
  ['fr','{t} : pas cette touche. Plus haut, vers la droite : la touche allumée','{t} : pas cette touche. Plus bas, vers la gauche : la touche allumée'],['es','{t}: esa tecla no. Más aguda, hacia la derecha: la tecla iluminada','{t}: esa tecla no. Más grave, hacia la izquierda: la tecla iluminada'],
  ['ja','{t}：その鍵ではありません。もっと高い音、右へ：光っている鍵','{t}：その鍵ではありません。もっと低い音、左へ：光っている鍵']]){I18T[l]['{t}: not that key. Go higher, to the right: the lit key']=h;I18T[l]['{t}: not that key. Go lower, to the left: the lit key']=lo}
-for(const[l,t]of [['de','Registrierung aus einem geteilten Link geladen'],['nl','registratie geladen uit een gedeelde link'],['fr','registration chargée depuis un lien partagé'],['es','registración cargada desde un enlace compartido'],['ja','共有リンクからストップの組み合わせを読み込みました']])I18T[l]['registration loaded from a shared link']=t;
+for(const[l,t]of [['de','Registrierung aus einem geteilten Link geladen. Klaviatur: {d}'],['nl','registratie geladen uit een gedeelde link. Klavier: {d}'],['fr','registration chargée depuis un lien partagé. Clavier : {d}'],['es','registración cargada desde un enlace compartido. Teclado: {d}'],['ja','共有リンクからストップの組み合わせを読み込みました。鍵盤：{d}']])I18T[l]['registration loaded from a shared link. Keyboard: {d}']=t;
 for(const[l,one,many]of [['de','Liste der Lehrkraft: 1 Lied. Drücke Lernen, um zu beginnen','Liste der Lehrkraft: {n} Lieder. Drücke Lernen, um zu beginnen'],['nl','lijst van je leerkracht: 1 lied. Druk op Leren om te beginnen','lijst van je leerkracht: {n} liederen. Druk op Leren om te beginnen'],
  ['fr','liste de votre enseignant : 1 cantique. Appuyez sur Apprendre pour commencer','liste de votre enseignant : {n} cantiques. Appuyez sur Apprendre pour commencer'],['es','lista de tu docente: 1 himno. Pulsa Aprender para empezar','lista de tu docente: {n} himnos. Pulsa Aprender para empezar'],
  ['ja','先生からの一覧：1曲。「練習」を押して始めよう','先生からの一覧：{n}曲。「練習」を押して始めよう']]){I18T[l]['class list from your teacher: 1 hymn. Press Learn to start']=one;I18T[l]['class list from your teacher: {n} hymns. Press Learn to start']=many}
@@ -790,7 +791,7 @@ async function licenceFromUrl(){const m=/[?&]session_id=(cs_(?:live|test)_[A-Za-
  try{const r=await (await fetch(W+'/unlock?session_id='+m[1])).json();if(r.ok&&r.token){history.replaceState(null,'',location.pathname+location.hash);PROL={id:m[1],token:r.token,at:Date.now()};ls.set('organ-pro-licence',JSON.stringify(PROL));proUI();msg('Pro unlocked for this purchase. Thank you! Settings → Pro has a link to unlock your other devices.')}
   else msg('That purchase could not be confirmed yet. Reload this page in a minute, keeping the address as it is.')}
  catch(e){msg('Could not reach the licence check. Reload this page in a minute, keeping the address as it is.')}}
-// once a week, re-check a per-buyer licence: a cancelled subscription (or a refund) ends Pro; network errors keep it
+// once a week, re-check a per-buyer licence: a cancelled subscription ends Pro; network and Stripe errors keep it (a refund is not detected: the worker's key cannot read refunds)
 async function licenceRecheck(){if(!PROL||!SHOP.licence||Date.now()-(PROL.at||0)<7*864e5)return;
  try{const r=await fetch(SHOP.licence.replace(/\/$/,'')+'/check?session_id='+PROL.id+'&token='+PROL.token);if(r.status==402){PROL=null;ls.set('organ-pro-licence','null');proUI();msg('Your Pro subscription has ended. Thank you for your support!')}else if(r.ok){PROL.at=Date.now();ls.set('organ-pro-licence',JSON.stringify(PROL))}}catch(e){}}
 const licLink=()=>PROL?location.origin+location.pathname+'?session_id='+PROL.id:'';
@@ -849,7 +850,7 @@ c.onchange=()=>{SET.letters=c.checked;saveSoon();legend()};bar.append(l);SET.let
 {const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=!!SET.small;l.append(c,' small stop knobs');c.onchange=()=>{SET.small=c.checked;document.body.classList.toggle('small',c.checked);saveSoon()};bar.append(l);document.body.classList.toggle('small',!!SET.small)}{const l=E('label','ct'),c=E('input');c.type='checkbox';c.checked=!!SET.big;l.append(c,' large stop knobs (projector)');l.title='bigger knobs and stop names, readable on a projector or a large screen';c.onchange=()=>{SET.big=c.checked;document.body.classList.toggle('big',c.checked);saveSoon()};bar.append(l);document.body.classList.toggle('big',!!SET.big)}
 // simple console for newcomers and children: only the Great keyboard, Great and Pedal stops and the pedalboard (opt-in; Settings, start screen or a class link with &s)
 {const l=E('label','ct'),c=E('input');c.type='checkbox';c.id='simplec';c.checked=!!SET.simple;l.append(c,' simple console (one keyboard)');l.title='only the Great keyboard, its stops and the pedals, without pistons and other console controls';c.onchange=()=>setSimple(c.checked);bar.append(l);document.body.classList.toggle('simple',!!SET.simple)}
-function setSimple(on,visit){if(!visit){SET.simple=!!on;saveSoon()}SIMPLE=!!on;document.body.classList.toggle('simple',!!on);const c=$('simplec');if(c)c.checked=!!on;if(on&&READY)setAct(DV.G)} // visit: from a class link, this page load only (a teacher testing a link is not left in simple mode)
+function setSimple(on,visit){if(!visit){SET.simple=!!on;saveSoon()}SIMPLE=!!on;document.body.classList.toggle('simple',!!on);const c=$('simplec');if(c)c.checked=!!on;if(on&&READY){simpleReg();setAct(DV.G)}} // visit: from a class link, this page load only (a teacher testing a link is not left in simple mode)
 var SIMPLE=!!SET.simple;
 $('setsb').onclick=()=>{bar.hidden=!bar.hidden;$('setsb').setAttribute('aria-expanded',!bar.hidden);if(!bar.hidden){const f=bar.querySelector('input,select,button');f&&f.focus({preventScroll:true})}};
 // ---------- stop jambs (left: Pedal, Choir, Echo · right: Great, Swell, Solo (most-used divisions on top)), drawknobs and coupler tablets
@@ -894,8 +895,8 @@ th.append(tl,tr);w.append(row,th);w.dataset.d=D.id;D.mw=w;$('mans').append(w);kb
 // and keeps the hymn trainer's falling notes over the right keys.
 {const ws=[...document.querySelectorAll('#mans .kbw')];ws.forEach(w=>w.addEventListener('scroll',()=>{if(w._to!=null&&Math.abs(w.scrollLeft-w._to)<1.5)return; // an echo of our own sync: ignore, or it cancels a smooth scroll
  for(const x of ws)if(x!==w&&Math.abs(x.scrollLeft-w.scrollLeft)>=1.5){x._to=w.scrollLeft;x.scrollLeft=w.scrollLeft}},{passive:true}))}
-function follow(D,n){const k=D.keys[n],w=k&&k.closest('.kbw');if(!w||w.scrollWidth<=w.clientWidth+2)return;const r=k.getBoundingClientRect(),wr=w.getBoundingClientRect();
- if(r.left<wr.left+wr.width*.15||r.right>wr.right-wr.width*.15)w.scrollTo({left:w.scrollLeft+r.left+r.width/2-(wr.left+wr.width/2),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function follow(D,n,mid){const k=D.keys[n],w=k&&k.closest('.kbw');if(!w||w.scrollWidth<=w.clientWidth+2)return;const r=k.getBoundingClientRect(),wr=w.getBoundingClientRect();
+ if(mid||r.left<wr.left+2||r.right>wr.right-2)w.scrollTo({left:w.scrollLeft+r.left+r.width/2-(wr.left+wr.width/2),behavior:mid||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 // ---------- pedal area: toe studs, expression shoes, crescendo, pedalboard
 const ts=(host,t,f,title,cls)=>btn(host,t,f,title,'toe'+(cls?' '+cls:''));
 {const L=$('toeL'),R=$('toeR'),sh=$('shoes');
@@ -945,17 +946,18 @@ function hyChal(ms=Date.now()){const m=new Date(ms).getUTCMonth(),[h,goal,on,cp,
 function hyChalGo(){const c=hyChal();if(!c)return;track('challenge');HY&&hyStop();$('hysel').value=c.i;setReg(c.reg);msg(TT('{m} challenge: play {h} {g}. Press ★ Play and aim for 3 stars',{m:c.m,h:c.h,g:c.goal}))}
 const hyToday=(ms=Date.now())=>{const d=Math.floor(ms/864e5),s=hySeason(ms);return s?s.pool[d%s.pool.length]:d%HYMNS.length};
 function hyLabels(){const s=$('hysel');if(!s)return;[...s.options].forEach(o=>{const i=+o.value,t=HYMNS[i];if(!t)return;const b=hyBest[t.src];o.textContent=(i==hyToday()?'☀ '+(hySeason()?TT(hySeason().n)+': ':''):'')+(b?starTxt(b.s)+' ':'')+t.t+(t.w?' – '+t.w:'')})}
-function hyCanvas(){let c=$('hyc');if(!c){c=E('canvas');c.id='hyc';c.setAttribute('aria-hidden','true');DV.G.mw.before(c)} // right above the Great, so notes land on the keys you play
- c.hidden=false;DV.G.mw.scrollIntoView({block:'nearest',behavior:'auto'});return c}
+function hyCanvas(){let c=$('hyc');if(!c){c=E('canvas');c.id='hyc';c.setAttribute('aria-hidden','true');const m=E('div');m.id='hym';m.setAttribute('aria-hidden','true');DV.G.mw.before(m,c)} // right above the Great, so notes land on the keys you play
+ c.hidden=$('hym').hidden=false;DV.G.mw.scrollIntoView({block:'nearest',behavior:'auto'});return c}
 function hyStop(quiet){if(!HY)return;hyRun++;relWhere(h=>h.startsWith('hy'));for(let n=0;n<128;n++)hyMark(n,0);if(HY.reg)setReg(HY.reg);
- HY=null;['hyl','hyle','hyp'].forEach(i=>$(i)&&$(i).classList.remove('on'));const c=$('hyc');if(c)c.hidden=true;if(!quiet)msg('')}
+ HY=null;['hyl','hyle','hyp'].forEach(i=>$(i)&&$(i).classList.remove('on'));const c=$('hyc');if(c)c.hidden=$('hym').hidden=true;if(!quiet)msg('')}
 const hySpeed=()=>+($('hysp')?.value||1),hyQ=t=>60000/(t.bpm||88)/hySpeed(); // ms per quarter note
-function hyStart(mode){const t=HYMNS[$('hysel').value];if(!t)return;track('hy_'+mode);if(HY){const m=HY.mode;hyStop();if(m==mode)return}init();if(!A)return;
+function hyStart(mode){const t=HYMNS[$('hysel').value];if(!t)return;track('hy_'+mode);if(HY){const m=HY.mode;hyStop();if(m==mode)return}init();if(!A)return;setAct(DV.G); // the trainer lights and scores the Great
  const q=hyQ(t);let at=0;const notes=t.n.map(([p,b])=>{const o={p,b,t:at,st:p<0?'rest':'todo'};at+=b*q;return o});
  HY={mode,t,notes,q,i:0,len:at,t0:performance.now()+(mode=='play'?4*q:0),streak:0,best:0,hit:0,good:0,miss:0,wrong:0,fx:[],id:++hyRun,reg:mode=='listen'?getReg():null};
  $({listen:'hyl',learn:'hyle',play:'hyp'}[mode]).classList.add('on');
  if(mode=='listen')preset(PRE['Diapason chorus']);else if(!DV.G.stops.some(s=>s.on))preset(PRE['Diapason chorus']);
- hyCanvas();{const ps=t.n.filter(([p])=>p>0).map(([p])=>p);follow(DV.G,Math.round((Math.min(...ps)+Math.max(...ps))/2))}requestAnimationFrame(hyDraw);if(mode=='listen')hyListen(HY);else if(mode=='learn')hyNext();else msg(TT('{t}: get ready…',{t:t.t}))}
+ hyCanvas();{const ps=t.n.filter(([p])=>p>0).map(([p])=>p);follow(DV.G,Math.round((Math.min(...ps)+Math.max(...ps))/2),1)} // centre the tune once: keys that move under a finger get missed
+ requestAnimationFrame(hyDraw);if(mode=='listen')hyListen(HY);else if(mode=='learn')hyNext();else msg(TT('{t}: get ready…',{t:t.t}))}
 async function hyListen(s){const h='hy'+s.id;for(const o of s.notes){if(s.id!==hyRun)return;s.i=s.notes.indexOf(o);msg(TT('{t}: listening, note {i} of {n}',{t:s.t.t,i:s.i+1,n:s.notes.length}));
  if(o.p>0){follow(DV.G,o.p);press(DV.G,o.p,h);hyMark(o.p,1)}await sleep(o.b*s.q*.92);if(o.p>0){release(DV.G,o.p,h,1);hyMark(o.p,0)}await sleep(o.b*s.q*.08)}
  if(s.id===hyRun){hyStop(1);msg(TT('{t}: now try Learn, then Play',{t:s.t.t}))}}
@@ -984,7 +986,7 @@ function hyTick(){const s=HY,now=performance.now()-s.t0,win=Math.max(160,s.q*.45
  const cur=s.notes.find(o=>o.st=='todo'&&o.p>=0);if(cur&&cur!==s.cur){s.cur=cur;for(let n=0;n<128;n++)hyMark(n,0);hyMark(cur.p,1);follow(DV.G,cur.p)}
  if(now<0)msg(`${s.t.t}: ${Math.ceil(-now/s.q)}…`);else msg(TT('{t}: Play · streak {s} · {i} of {n}',{t:s.t.t,s:s.streak,i:s.hit+s.good,n:s.notes.filter(o=>o.p>=0).length}));
  if(now>s.len+win)hyDone()}
-function hyDraw(){const s=HY,c=$('hyc');if(!s||!c||c.hidden)return;if(s.mode=='play')hyTick();if(!HY)return;
+function hyDraw(){const s=HY,c=$('hyc');if(!s||!c||c.hidden)return;if(s.mode=='play')hyTick();if(!HY)return;{const m=$('hym'),t=$('now').textContent;if(m.textContent!==t)m.textContent=t} // the status line is off-screen on a phone
  const w=c.clientWidth,h=c.clientHeight,dpr=devicePixelRatio||1;if(c.width!==w*dpr){c.width=w*dpr;c.height=h*dpr}const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
  g.clearRect(0,0,w,h);const cr=c.getBoundingClientRect(),hit=h-14,pxms=(h-30)/(s.q*6); // six beats visible
  const now=s.mode=='learn'?(s.notes[s.i]?.t??s.len):s.mode=='listen'?(s.notes[s.i]?.t??0):performance.now()-s.t0;
@@ -1133,7 +1135,8 @@ $('lvlm').onclick=()=>setLvl(LVL-1);$('lvlp').onclick=()=>setLvl(LVL+1);proUI();
 // ---------- start overlay, audio unlock, wake lock
 let WL=null;const wake=async()=>{try{if('wakeLock' in navigator&&!document.hidden)WL=await navigator.wakeLock.request('screen')}catch(e){}};
 function startInert(on){for(const el of document.body.children)if(el.id!='start'&&el.tagName!='SCRIPT'&&el.tagName!='DIALOG')el.inert=on}
-function hideStart(){const s=$('start');if(s&&!s.hidden){s.hidden=true;startInert(false);if(document.activeElement===$('go')||document.activeElement===document.body)$('console').focus({preventScroll:true});wake();if(SET.midi&&navigator.permissions)navigator.permissions.query({name:'midi'}).then(p=>p.state=='granted'&&midiOn(0)).catch(()=>{})}}
+// after a shared link, bring its keyboard into view: on a phone it is below the fold
+function hideStart(){const s=$('start');if(s&&!s.hidden){s.hidden=true;startInert(false);if(document.activeElement===$('go')||document.activeElement===document.body)$('console').focus({preventScroll:true});if(HRD)(HRD.id=='P'?$('pb'):ACT.mw).scrollIntoView({block:innerWidth<900?'center':'nearest'});wake();if(SET.midi&&navigator.permissions)navigator.permissions.query({name:'midi'}).then(p=>p.state=='granted'&&midiOn(0)).catch(()=>{})}}
 function fail(m){const s=$('start');s.hidden=false;$('startm').textContent=m;$('go').hidden=true;console.error(m)}
 $('start').addEventListener('keydown',e=>{if(e.key!='Tab')return;const f=[...$('start').querySelectorAll('button:not([hidden]),a[href]')],i=f.indexOf(document.activeElement); // modal: Tab cycles inside the start screen
  if(e.shiftKey?i<=0:i==f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}});
@@ -1168,7 +1171,12 @@ onkeyup=e=>{if(e.code=='Space'){if(kfocus(e.target))return;e.preventDefault();se
 const allUp=()=>{for(const c in KD)delete KD[c];relWhere(h=>h[0]=='k'||h[0]=='p');setSus(0)};
 addEventListener('blur',allUp);document.addEventListener('visibilitychange',()=>{if(document.hidden)allUp();else{wake();if(A&&A.state!='running')A.resume().catch(()=>{})}});
 setInterval(()=>{$('st').textContent=TT('{k} keys · {p} pipes · {v} voices · {s} stops',{k:KS.size,p:P.size,v:nosc,s:$('st').dataset.n||0})+(LOAD<.97&&nosc>60?TT(' · audio busy: thinning ensemble'):'')},400);
-READY=1;track('view');{const c=channel(location.search,document.referrer);if(c)track('src_'+c)}licenceFromUrl();licenceRecheck();setAct(DV.G);{const hr=decReg(location.hash);setReg(hr||(okReg(SET.reg)?SET.reg:(preset(PRE['Diapason chorus']),getReg())));var HRL=!!hr}legend();i18n(SET.lang||langAuto());if(HRL)msg(TT('registration loaded from a shared link')); // after i18n, so the message is in the chosen language
+// a registration without a Great stop is silent on the Great: play it on the first keyboard that sounds
+function sounding(){const own=D=>D.stops.some(s=>s.on);return [DV.G,...MANS,DV.P].find(D=>own(D)||DIV.some(X=>CP[X.id+'>'+D.id]&&own(X)))||DV.G}
+function simpleReg(){if(!'GP'.includes(sounding().id))preset(PRE['Diapason chorus'])} // the simple console hides every other keyboard
+function openReg(r,link){setReg(r);if(SIMPLE&&!link)simpleReg();const D=sounding();if(D.id!='P'){if(SIMPLE&&D.id!='G')setSimple(false,1);setAct(D)}return D} // a shared link leaves the simple console for this visit if its keyboard is hidden there
+addEventListener('hashchange',()=>{if(/^#[rh]=/.test(location.hash))location.reload()}); // a link pasted into an open organ tab
+READY=1;track('view');{const c=channel(location.search,document.referrer);if(c)track('src_'+c)}licenceFromUrl();licenceRecheck();setAct(DV.G);{const hr=decReg(location.hash);var HRD=openReg(hr||(okReg(SET.reg)?SET.reg:(preset(PRE['Diapason chorus']),getReg())),!!hr);if(!hr)HRD=null}legend();i18n(SET.lang||langAuto());if(HRD)msg(TT('registration loaded from a shared link. Keyboard: {d}',{d:HRD.name})); // after i18n, so the message is in the chosen language
 
 // offline/installable: register the service worker on http(s) only (not file:// or ?reset dev runs)
 try{if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!/[?&]reset(&|$)/.test(location.search))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
