@@ -1,0 +1,104 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Class link maker: choose hymns, print a QR code for pupils</title><meta name=description content="Choose hymn tunes for a class or choir and get one link and a QR code. Pupils open them on a free pipe organ in the browser. No accounts."><link rel=canonical href="https://virtualpipeorgan.github.io/organ/class-link.html">
+
+<link rel=icon href="icon.svg"><style>body{font:17px/1.6 Georgia,'Times New Roman',serif;max-width:46em;margin:0 auto;padding:1.2em 1.1em 3em;color:#2a2118;background:#f7f1e6}
+h1{font-size:1.9em;line-height:1.2;margin:.4em 0 .2em}h2{margin:1.6em 0 .3em;font-size:1.3em;border-bottom:1px solid #d8c9ad;padding-bottom:.15em}
+a{color:#7a3b12}a.try{display:inline-block;margin:.1em .3em .1em 0;padding:.05em .55em;border:1px solid #b98a55;border-radius:1em;text-decoration:none;font-size:.9em;background:#fffaf0}
+a.try:before{content:'\25B6\FE0E  '}.lede{font-size:1.08em}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3d6bd;padding:.3em .4em;text-align:left;vertical-align:top;hyphens:auto;overflow-wrap:anywhere}@media(max-width:400px){td,th{padding:.3em .2em}table{font-size:.92em}a.try{padding:.05em .4em}}
+figure{margin:1em 0}figure svg{display:block;width:100%;max-width:31em;height:auto}dt{margin-top:.7em}dd{margin:0 0 0 1em}h3{margin:1em 0 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8em;background:#fffaf0;border:1px solid #d8c9ad;padding:.7em}.note{font-size:.9em;color:#5d4c38}html:lang(ja) body{word-break:auto-phrase;line-break:strict}html:lang(ja) td,html:lang(ja) th{word-break:normal}nav{font-size:.95em}@media print{a.try{border:0;padding:0}a.try:after{content:' (' attr(href) ')';font-size:.75em;word-break:break-all}body{background:#fff}}</style></head><body><nav><a href="./">&larr; Play the organ</a> · <a href="guide.html">How the organ works</a> · <a href="teach.html">Teachers' pack</a> · <a href="organ-stops.html">Organ stops list</a></nav>
+<style>#list{columns:17em;margin:.6em 0}#list label{display:block;break-inside:avoid;padding:.25em 0}#list small{display:block;margin-left:1.8em;color:#5d4c38}#url{width:100%;box-sizing:border-box;font:inherit;font-size:.85em;padding:.4em}#qr{max-width:15em}#qr svg{display:block;width:100%}button{font:inherit;padding:.3em .8em}
+@media print{body{background:#fff}nav,.note,.screen{display:none}#qr{max-width:11em}}</style>
+<h1>Make a class link</h1>
+<p class="lede screen">Choose the hymns for your class or choir. Pupils who open the link or scan the code see only those tunes, in the order you picked them. No accounts, and nothing is sent anywhere: the link is made on this page.</p>
+<h2 class=screen>1. Choose the hymns</h2>
+<div id=list class=screen data-site="https://virtualpipeorgan.github.io/organ/"><label><input type=checkbox value="st_anne_croft" data-t="St Anne – O God, our help in ages past"> St Anne <small>O God, our help in ages past</small></label>
+<label><input type=checkbox value="azmon_glaser" data-t="Azmon – O for a thousand tongues to sing"> Azmon <small>O for a thousand tongues to sing</small></label>
+<label><input type=checkbox value="eventide_monk" data-t="Eventide – Abide with me"> Eventide <small>Abide with me</small></label>
+<label><input type=checkbox value="old_hundredth_bourgeois" data-t="Old Hundredth – All people that on earth do dwell"> Old Hundredth <small>All people that on earth do dwell</small></label>
+<label><input type=checkbox value="tallis_canon" data-t="Tallis&#x27; Canon – All Praise To Thee, My God, This Night"> Tallis&#x27; Canon <small>All Praise To Thee, My God, This Night</small></label>
+<label><input type=checkbox value="new_britain" data-t="New Britain – Amazing grace"> New Britain <small>Amazing grace</small></label>
+<label><input type=checkbox value="duke_street_hatton" data-t="Duke Street – Jesus shall reign where&#x27;er the sun"> Duke Street <small>Jesus shall reign where&#x27;er the sun</small></label>
+<label><input type=checkbox value="nun_danket_cruger" data-t="Nun Danket – Now thank we all our God"> Nun Danket <small>Now thank we all our God</small></label>
+<label><input type=checkbox value="dix_kocher" data-t="Dix – As With Gladness Men of Old"> Dix <small>As With Gladness Men of Old</small></label>
+<label><input type=checkbox value="mueller_murray" data-t="Mueller – Away In A Manger"> Mueller <small>Away In A Manger</small></label>
+<label><input type=checkbox value="cranham_holst" data-t="Cranham – In The Bleak MidWinter"> Cranham <small>In The Bleak MidWinter</small></label>
+<label><input type=checkbox value="grosser_gott" data-t="Grosser Gott – Holy God, We Praise Thy Name"> Grosser Gott <small>Holy God, We Praise Thy Name</small></label>
+<label><input type=checkbox value="nicaea_dykes" data-t="Nicaea – Holy, holy, holy! Lord God Almighty"> Nicaea <small>Holy, holy, holy! Lord God Almighty</small></label>
+<label><input type=checkbox value="regent_square_smart" data-t="Regent Square – Lord, Dismiss Us With Thy Blessing"> Regent Square <small>Lord, Dismiss Us With Thy Blessing</small></label>
+<label><input type=checkbox value="st_denio" data-t="St Denio – Immortal, Invisible, God Only Wise"> St Denio <small>Immortal, Invisible, God Only Wise</small></label>
+<label><input type=checkbox value="es_ist_ein_ros" data-t="Es Ist Ein Ros – Lo, How A Rose E&#x27;er Blooming"> Es Ist Ein Ros <small>Lo, How A Rose E&#x27;er Blooming</small></label>
+<label><input type=checkbox value="diademata_elvey" data-t="Diademata – Crown him with many crowns"> Diademata <small>Crown him with many crowns</small></label>
+<label><input type=checkbox value="picardy" data-t="Picardy – Let All Mortal Flesh Keep Silence"> Picardy <small>Let All Mortal Flesh Keep Silence</small></label>
+<label><input type=checkbox value="lobe_den_herren" data-t="Lobe Den Herren – Praise to the Lord, the Almighty"> Lobe Den Herren <small>Praise to the Lord, the Almighty</small></label>
+<label><input type=checkbox value="victory_palestrina" data-t="Victory – The Strife Is O&#x27;er, The Battle Done"> Victory <small>The Strife Is O&#x27;er, The Battle Done</small></label>
+<label><input type=checkbox value="passion_chorale_hassler" data-t="Passion Chorale – O Sacred Head, Now Wounded"> Passion Chorale <small>O Sacred Head, Now Wounded</small></label>
+<label><input type=checkbox value="aurelia_wesley" data-t="Aurelia – The Church&#x27;s One Foundation"> Aurelia <small>The Church&#x27;s One Foundation</small></label>
+<label><input type=checkbox value="antioch_handel" data-t="Antioch – Joy to the world"> Antioch <small>Joy to the world</small></label>
+<label><input type=checkbox value="coronation_holden" data-t="Coronation – All Hail The Power Of Jesus&#x27; Name"> Coronation <small>All Hail The Power Of Jesus&#x27; Name</small></label>
+<label><input type=checkbox value="hyfrydol_prichard" data-t="Hyfrydol – Alleluia, Sing To Jesus!"> Hyfrydol <small>Alleluia, Sing To Jesus!</small></label>
+<label><input type=checkbox value="cwm_rhondda_hughes" data-t="Cwm Rhondda – Guide Me, O Thou Great Jehovah"> Cwm Rhondda <small>Guide Me, O Thou Great Jehovah</small></label>
+<label><input type=checkbox value="veni_emmanuel" data-t="Veni Emmanuel – O Come O Come Emmanuel"> Veni Emmanuel <small>O Come O Come Emmanuel</small></label>
+<label><input type=checkbox value="lasst_uns_erfreuen" data-t="Lasst uns erfreuen – All creatures of our God and King"> Lasst uns erfreuen <small>All creatures of our God and King</small></label>
+<label><input type=checkbox value="adeste_fideles_wade" data-t="Adeste Fideles – O come, all ye faithful"> Adeste Fideles <small>O come, all ye faithful</small></label>
+<label><input type=checkbox value="hymn_to_joy_beethoven" data-t="Hymn to Joy – Joyful, joyful, we adore thee"> Hymn to Joy <small>Joyful, joyful, we adore thee</small></label>
+<label><input type=checkbox value="stille_nacht_gruber" data-t="Stille Nacht – Silent night"> Stille Nacht <small>Silent night</small></label>
+<label><input type=checkbox value="carol_willis" data-t="Carol – It Came Upon A Midnight Clear"> Carol <small>It Came Upon A Midnight Clear</small></label>
+<label><input type=checkbox value="st_louis_redner" data-t="St Louis – O Little Town of Bethlehem"> St Louis <small>O Little Town of Bethlehem</small></label>
+<label><input type=checkbox value="slane" data-t="Slane – Be Thou My Vision"> Slane <small>Be Thou My Vision</small></label>
+<label><input type=checkbox value="kingsfold" data-t="Kingsfold – O Lord, My God, I Thirst For You"> Kingsfold <small>O Lord, My God, I Thirst For You</small></label>
+<label><input type=checkbox value="st_theodulph_teschner" data-t="St Theodulph – All Glory, Laud, and Honor"> St Theodulph <small>All Glory, Laud, and Honor</small></label>
+<label><input type=checkbox value="ein_feste_burg_luther" data-t="Ein Feste Burg – A mighty fortress is our God"> Ein Feste Burg <small>A mighty fortress is our God</small></label>
+<label><input type=checkbox value="the_first_nowell" data-t="The First Nowell – The First Noel"> The First Nowell <small>The First Noel</small></label>
+<label><input type=checkbox value="god_rest_ye_merry" data-t="God Rest Ye Merry – God Rest Ye Merry Gentlemen"> God Rest Ye Merry <small>God Rest Ye Merry Gentlemen</small></label>
+<label><input type=checkbox value="mendelssohn_herald" data-t="Mendelssohn – Hark! the herald angels sing"> Mendelssohn <small>Hark! the herald angels sing</small></label>
+<label><input type=checkbox value="greensleeves" data-t="Greensleeves – What Child Is This?"> Greensleeves <small>What Child Is This?</small></label>
+<label><input type=checkbox value="gloria_french_carol" data-t="Gloria – Angels We Have Heard On High"> Gloria <small>Angels We Have Heard On High</small></label>
+<label><input type=checkbox value="easter_hymn_lyra" data-t="Easter Hymn – Jesus Christ Is Risen Today"> Easter Hymn <small>Jesus Christ Is Risen Today</small></label>
+<label><input type=checkbox value="austria_haydn" data-t="Austria – Glorious Things of Thee are Spoken"> Austria <small>Glorious Things of Thee are Spoken</small></label>
+<label><input type=checkbox value="wachet_auf_nicolai" data-t="Wachet Auf – Wake, Awake, for Night Is Flying"> Wachet Auf <small>Wake, Awake, for Night Is Flying</small></label></div>
+<p class=screen><label><input type=checkbox id=simple checked> Simple console: one keyboard, for beginners</label></p>
+<h2 class=screen>2. Share the link</h2>
+<p id=none class=screen>Tick at least one hymn.</p>
+<div id=out hidden><p class=screen><input id=url readonly aria-label="class link"></p>
+<p class=screen><button id=copy>Copy the link</button> <button id=print>Print the code</button> <a id=open href="./">Open it yourself</a> <span id=copied role=status></span></p>
+<p>Scan the code, press <b>Start the organ</b>, then <b>Learn</b>.</p><div id=qr></div><p id=long hidden>Too many hymns for one code. The link still works.</p><ol id=order></ol></div>
+<script>// QR code, byte mode, error level L, versions 1 to 10 (ISO/IEC 18004). Returns rows of booleans, or null when the text is too long.
+const QRV=[[19,7,1],[34,10,1],[55,15,1],[80,20,1],[108,26,1],[136,18,2],[156,20,2],[194,24,2],[232,30,2],[274,18,4]],QRA=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+function qrMatrix(text){const bytes=[...new TextEncoder().encode(text)],v=QRV.findIndex(([d],i)=>bytes.length*8+4+(i<9?8:16)<=d*8);if(v<0)return null;
+ const[data,ecn,blocks]=QRV[v],bits=[];const put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push(x>>i&1)};
+ put(4,4);put(bytes.length,v<9?8:16);bytes.forEach(b=>put(b,8));put(0,Math.min(4,data*8-bits.length));while(bits.length%8)bits.push(0);
+ const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(''),2));for(let p=236;cw.length<data;p^=236^17)cw.push(p);
+ const mul=(a,b)=>{let r=0;for(;b;b>>=1){if(b&1)r^=a;a=a<<1^(a>127?285:0)}return r};
+ let gen=[1],root=1;for(let i=0;i<ecn;i++){const n=[...gen,0];gen.forEach((g,j)=>n[j+1]^=mul(g,root));gen=n;root=mul(root,2)}
+ const D=[],C=[];for(let b=0,at=0;b<blocks;b++){const len=Math.floor(data/blocks)+(b>=blocks-data%blocks?1:0),d=cw.slice(at,at+=len),r=[...d,...Array(ecn).fill(0)];
+  for(let i=0;i<len;i++){const f=r[i];if(f)gen.forEach((g,j)=>r[i+j]^=mul(g,f))}D.push(d);C.push(r.slice(len))}
+ const out=[];for(let i=0;i<D.at(-1).length;i++)D.forEach(d=>i<d.length&&out.push(d[i]));for(let i=0;i<ecn;i++)C.forEach(c=>out.push(c[i]));
+ const n=21+v*4,m=Array.from({length:n},()=>Array(n).fill(null)),set=(y,x,k)=>{if(y>=0&&x>=0&&y<n&&x<n)m[y][x]=!!k};
+ for(const[y,x]of[[3,3],[3,n-4],[n-4,3]])for(let a=-4;a<5;a++)for(let b=-4;b<5;b++){const r=Math.max(Math.abs(a),Math.abs(b));set(y+a,x+b,r!=2&&r!=4)}
+ for(const y of QRA[v])for(const x of QRA[v])if(m[y][x]===null)for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)set(y+a,x+b,Math.max(Math.abs(a),Math.abs(b))!=1);
+ for(let i=8;i<n-8;i++){m[6][i]??=i%2==0;m[i][6]??=i%2==0}
+ const bch=(x,g,k)=>{let r=x<<k;for(let i=31-Math.clz32(r);i>=k;i--)if(r>>i&1)r^=g<<i-k;return x<<k|r};
+ if(v>5){const w=bch(v+1,7973,12);for(let i=0;i<18;i++){const k=w>>i&1,a=Math.floor(i/3),b=n-11+i%3;set(a,b,k);set(b,a,k)}}
+ const format=(t,mask)=>{const w=bch(8|mask,1335,10)^21522,at=(y,x,i)=>t[y][x]=!!(w>>i&1);
+  for(let i=0;i<8;i++){at(i<6?i:i+1,8,i);at(8,n-1-i,i)}at(8,7,8);for(let i=9;i<15;i++)at(8,14-i,i);for(let i=8;i<15;i++)at(n-15+i,8,i);t[n-8][8]=true};
+ format(m,0);const path=[];for(let x=n-1,up=true;x>0;x-=2,up=!up){if(x==6)x--;for(let i=0;i<n;i++)for(const c of[x,x-1]){const y=up?n-1-i:i;if(m[y][c]===null)path.push([y,c])}}
+ const F=[(y,x)=>(y+x)%2,y=>y%2,(y,x)=>x%3,(y,x)=>(y+x)%3,(y,x)=>((y>>1)+Math.floor(x/3))%2,(y,x)=>y*x%2+y*x%3,(y,x)=>(y*x%2+y*x%3)%2,(y,x)=>((y+x)%2+y*x%3)%2];
+ const cost=t=>{let c=0,dark=0;for(let y=0;y<n;y++)for(let x=0;x<n;x++){dark+=t[y][x];for(const[a,b]of[[0,1],[1,0]]){let k=0;while(k<7&&t[y+a*k]?.[x+b*k]===t[y][x])k++;if(k>4)c+=3}
+  if(y<n-1&&x<n-1&&t[y][x]===t[y][x+1]&&t[y][x]===t[y+1][x]&&t[y][x]===t[y+1][x+1])c+=3}return c+Math.floor(Math.abs(dark/n/n-.5)*20)*10};
+ return F.map((f,k)=>{const t=m.map(r=>[...r]);path.forEach(([y,x],i)=>t[y][x]=!!((out[i>>3]>>7-i%8&1)^(f(y,x)?0:1)));format(t,k);return[cost(t),t]}).reduce((a,b)=>b[0]<a[0]?b:a)[1]}
+function qrSvg(t){const n=t.length+8;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR code of the class link"><path fill="#fff" d="M0 0h${n}v${n}H0z"/><path d="${t.flatMap((r,y)=>r.map((k,x)=>k?`M${x+4} ${y+4}h1v1h-1z`:'')).join('')}"/></svg>`}
+const $=i=>document.getElementById(i),picked=[];
+function show(){const has=picked.length>0,u=$('list').dataset.site+'#h='+picked.join(',')+($('simple').checked?'&s':'');$('out').hidden=!has;$('none').hidden=has;if(!has)return;
+ $('url').value=u;$('open').href='./'+u.slice(u.indexOf('#'));$('order').innerHTML='';for(const k of picked){const li=document.createElement('li');li.textContent=document.querySelector(`[value="${k}"]`).dataset.t;$('order').append(li)}
+ const t=qrMatrix(u);$('qr').innerHTML=t?qrSvg(t):'';$('long').hidden=!!t}
+$('list').onchange=e=>{const k=e.target.value;e.target.checked?picked.push(k):picked.splice(picked.indexOf(k),1);show()};$('simple').onchange=show;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);$('copied').textContent='Copied.'}catch{$('url').select();$('copied').textContent='Press Ctrl+C to copy.'}};$('print').onclick=()=>print();
+document.querySelectorAll('#list input').forEach(i=>i.checked=false);show();
+</script>
+
+<p class=note>Every ▶ link opens the free <a href="./">Virtual Pipe Organ</a> with those stops drawn. Press Start, then play on the screen, the computer keyboard or a MIDI keyboard. The organ's sound is synthesised, not recorded, so it is a guide to the families of tone, not a copy of any particular instrument.</p>
+<script>/* Cloudflare Web Analytics: cookieless page-view counts, only on the live site (never in local tests) */
+if(location.hostname=='virtualpipeorgan.github.io'){const s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token": "0ae804a84a4c45569c9f0b21d496862d"}';document.body.append(s);
+/* own daily total per page: sends only the name below, no identifier; off after opening the organ with ?notrack */
+try{if(!navigator.webdriver&&localStorage.getItem('notrack')!='1')navigator.sendBeacon('https://organ-licence.organ-licence.workers.dev/e','view_classlink')}catch(e){}}</script>
+</body></html>
